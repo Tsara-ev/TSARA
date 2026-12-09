@@ -4,7 +4,7 @@ export const PRICE_EUR = 30;
 
 // Stock initial confirmé le 9 déc. 2026. Le stock vivant sera en base,
 // décrémenté par le webhook Stripe.
-export const INITIAL_STOCK = { S: 5, M: 15, L: 15, XL: 5 } as const;
+export const INITIAL_STOCK: Record<"S" | "M" | "L" | "XL", number> = { S: 5, M: 15, L: 15, XL: 5 };
 export type Size = keyof typeof INITIAL_STOCK;
 export const SIZES = Object.keys(INITIAL_STOCK) as Size[];
 export const EDITION = Object.values(INITIAL_STOCK).reduce((a, b) => a + b, 0); // 40

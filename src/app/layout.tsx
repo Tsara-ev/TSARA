@@ -2,6 +2,10 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Anton, Archivo } from "next/font/google";
 import "./globals.css";
+import { PanierProvider } from "@/lib/panier";
+import { Nav } from "@/components/Nav";
+import { TiroirPanier } from "@/components/TiroirPanier";
+import { SmoothScroll } from "@/components/SmoothScroll";
 
 const climate = localFont({
   src: "./fonts/ClimateCrisis-Variable.woff2",
@@ -20,7 +24,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="fr" className={`${climate.variable} ${anton.variable} ${archivo.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full">
+        <PanierProvider>
+          <SmoothScroll />
+          <Nav />
+          {children}
+          <TiroirPanier />
+        </PanierProvider>
+      </body>
     </html>
   );
 }

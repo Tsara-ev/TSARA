@@ -1,0 +1,52 @@
+"use client";
+import Link from "next/link";
+import { motion, AnimatePresence } from "motion/react";
+import { usePanier } from "@/lib/panier";
+
+export function Nav() {
+  const { nombre, ouvrir, pulsation } = usePanier();
+  return (
+    <header className="fixed inset-x-0 top-0 z-40 max-md:bg-nuit/80 max-md:backdrop-blur-md">
+      <nav aria-label="Principal" className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 md:px-8">
+        <Link href="/" className="font-display text-2xl text-rouge [text-shadow:0_1px_0_#000] md:text-3xl" aria-label="TSARA, accueil">
+          TSARA
+        </Link>
+        <div className="flex items-center gap-1 rounded-full bg-nuit/85 p-1 text-sm font-semibold backdrop-blur-md md:gap-2">
+          <Link href="/#soirees" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 sm:block">Soirées</Link>
+          <Link href="/#t-shirt" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 sm:block">Le t-shirt</Link>
+          <Link href="/#cause" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">Madagascar</Link>
+          <button
+            type="button"
+            onClick={ouvrir}
+            className="relative flex min-h-11 items-center gap-2 rounded-full bg-papier px-4 text-nuit transition-transform duration-150 ease-out active:scale-[0.97]"
+            aria-label={`Ouvrir le panier, ${nombre} article${nombre > 1 ? "s" : ""}`}
+          >
+            <Sac />
+            <span>Panier</span>
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={pulsation + "-" + nombre}
+                initial={{ scale: 0.5, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.5, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 500, damping: 22 }}
+                className="grid h-6 min-w-6 place-items-center rounded-full bg-rouge px-1.5 text-xs tabular-nums text-white"
+              >
+                {nombre}
+              </motion.span>
+            </AnimatePresence>
+          </button>
+        </div>
+      </nav>
+    </header>
+  );
+}
+
+function Sac() {
+  return (
+    <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden>
+      <path d="M5 8h14l-1.2 12H6.2z" />
+      <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+    </svg>
+  );
+}

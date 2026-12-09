@@ -1,0 +1,151 @@
+"use client";
+import { useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Tee3D } from "./Tee3D";
+import { Etoile } from "./Etoile";
+import { usePanier } from "@/lib/panier";
+import { INITIAL_STOCK, PRICE_EUR, SIZES, EDITION, type Size } from "@/lib/product";
+
+export function ModuleAchat() {
+  const reduit = useReducedMotion();
+  const { ajouter, ouvrir } = usePanier();
+  const [taille, setTaille] = useState<Size | null>(null);
+  const [erreur, setErreur] = useState("");
+  const [tampon, setTampon] = useState(0);
+  const minuteur = useRef<ReturnType<typeof setTimeout>>(undefined);
+
+  const ajouterAuPanier = () => {
+    if (!taille) {
+      setErreur("Choisis d'abord ta taille, juste au-dessus.");
+      return;
+    }
+    ajouter(taille);
+    setTampon((n) => n + 1);
+    clearTimeout(minuteur.current);
+    // Le tampon s'imprime, puis le panier s'ouvre : le geste a une trace avant la suite.
+    minuteur.current = setTimeout(ouvrir, reduit ? 0 : 650);
+  };
+
+  return (
+    <section id="t-shirt" className="relative scroll-mt-16 bg-nuit px-4 py-20 md:px-10 md:py-28" aria-labelledby="achat-titre">
+      <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+        <div className="relative">
+          <Tee3D />
+          <AnimatePresence>
+            {tampon > 0 && (
+              <motion.div
+                key={tampon}
+                className="pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 rounded-2xl border-[6px] border-rouge px-6 py-3 text-center font-display text-4xl leading-none bg-papier/85 text-rouge md:text-5xl"
+                initial={{ scale: reduit ? 1 : 1.6, rotate: -14, opacity: 0 }}
+                animate={{ scale: 1, rotate: -8, opacity: 1 }}
+                exit={{ opacity: 0, transition: { duration: 0.4, delay: 0.5 } }}
+                transition={{ type: "spring", stiffness: 600, damping: 26 }}
+                onAnimationComplete={() => setTimeout(() => setTampon(0), 300)}
+              >
+                Dans le
+                <br />
+                panier
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+
+        <div>
+          <h2 id="achat-titre" className="font-display text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.92] text-papier">
+            TSARA X CLA
+            <span className="block text-rouge">Un peu d&apos;amour</span>
+          </h2>
+          <p className="mt-5 max-w-[46ch] text-lg text-papier/80">
+            Designé par TSARA pour la collection 2027 de CLA Book, marque indépendante basée à Madagascar. Édition limitée à {EDITION} pièces. Tout l&apos;argent va aux maraudes de CLA Book : des repas pour les enfants.
+          </p>
+
+          <div className="mt-7 flex items-end gap-4">
+            <span className="whitespace-nowrap font-display text-6xl leading-none text-papier">{PRICE_EUR} €</span>
+            <span className="pb-1 text-sm text-papier/60">t-shirt blanc, tirage rouge et noir devant et dos</span>
+          </div>
+
+          {/* Les languettes du flyer : on arrache sa taille */}
+          <fieldset className="mt-8">
+            <legend className="mb-3 font-affiche text-xl uppercase tracking-wide">Ta taille</legend>
+            <div className="grid grid-cols-4 border-t-2 border-dashed border-papier/50">
+              {SIZES.map((s) => {
+                const stock = INITIAL_STOCK[s];
+                const choisi = taille === s;
+                return (
+                  <label key={s} className="relative cursor-pointer border-r-2 border-dashed border-papier/50 last:border-r-0">
+                    <input
+                      type="radio"
+                      name="taille"
+                      value={s}
+                      checked={choisi}
+                      disabled={stock === 0}
+                      onChange={() => {
+                        setTaille(s);
+                        setErreur("");
+                      }}
+                      className="peer sr-only"
+                    />
+                    <motion.span
+                      className="flex h-28 origin-top flex-col items-center justify-center gap-1 rounded-b-lg peer-focus-visible:outline-3 peer-focus-visible:outline-jaune"
+                      animate={
+                        choisi
+                          ? { y: reduit ? 0 : 12, rotate: reduit ? 0 : -4, backgroundColor: "#e8191f", color: "#ffffff" }
+                          : { y: 0, rotate: 0, backgroundColor: "rgba(232,25,31,0)", color: "#f6f3ec" }
+                      }
+                      whileHover={choisi ? undefined : { y: 4 }}
+                      whileTap={{ scale: 0.95 }}
+                      transition={{ type: "spring", stiffness: 420, damping: 20 }}
+                    >
+                      <span className="font-affiche text-4xl leading-none">{s}</span>
+                      <span className="text-xs tabular-nums opacity-80">{stock === 0 ? "épuisé" : `${stock} pièces`}</span>
+                    </motion.span>
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
+
+          <motion.button
+            type="button"
+            onClick={ajouterAuPanier}
+            whileTap={{ scale: 0.97 }}
+            transition={{ duration: 0.12 }}
+            className="mt-9 flex min-h-16 w-full items-center justify-center gap-3 overflow-hidden rounded-xl bg-rouge px-6 font-affiche text-2xl uppercase tracking-wide text-white shadow-[0_12px_30px_-12px_rgb(232_25_31/0.8)] transition-colors duration-200 hover:bg-[#f0262c]"
+          >
+            <AnimatePresence mode="popLayout" initial={false}>
+              <motion.span
+                key={taille ?? "aucune"}
+                initial={{ y: 22, opacity: 0, filter: "blur(4px)" }}
+                animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
+                exit={{ y: -22, opacity: 0, filter: "blur(4px)" }}
+                transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                className="flex items-center gap-3"
+              >
+                <Etoile className="h-5 w-5 text-jaune" />
+                {taille ? `Ajouter le ${taille} · ${PRICE_EUR} €` : `Ajouter au panier · ${PRICE_EUR} €`}
+              </motion.span>
+            </AnimatePresence>
+          </motion.button>
+          <p role="alert" aria-live="polite" className="mt-3 min-h-6 text-sm font-semibold text-jaune">{erreur}</p>
+
+          <ul className="mt-1 grid gap-2 text-sm text-papier/70 sm:grid-cols-3">
+            <li className="flex items-center gap-2"><Cadenas /> Paiement sécurisé Stripe</li>
+            <li className="flex items-center gap-2"><Coeur /> 100 % pour CLA Book</li>
+            <li className="flex items-center gap-2"><Colis /> Retrait gratuit à Rennes</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const ic = "h-4 w-4 shrink-0 text-rouge";
+function Cadenas() {
+  return (<svg viewBox="0 0 24 24" className={ic} fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden><rect x="4" y="10" width="16" height="11" rx="2" /><path d="M8 10V7a4 4 0 0 1 8 0v3" /></svg>);
+}
+function Coeur() {
+  return (<svg viewBox="0 0 24 24" className={ic} fill="currentColor" aria-hidden><path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z" /></svg>);
+}
+function Colis() {
+  return (<svg viewBox="0 0 24 24" className={ic} fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z" /><path d="M3 7.5 12 12l9-4.5M12 12v9" /></svg>);
+}

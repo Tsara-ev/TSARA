@@ -1,10 +1,17 @@
-export default function Merci() {
+import { Suspense } from "react";
+import { Merci } from "./Merci";
+
+type Props = { searchParams: Promise<{ apercu?: string }> };
+
+async function Contenu({ searchParams }: Props) {
+  const { apercu } = await searchParams;
+  return <Merci apercu={apercu === "1"} />;
+}
+
+export default function Page(props: Props) {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-6 bg-jaune p-8 text-center">
-      <h1 className="font-display text-5xl text-rouge md:text-7xl">Merci</h1>
-      <p className="max-w-md text-lg">
-        Ta commande est confirmée. Tu portes la fête, et tu la partages jusqu&apos;à Madagascar.
-      </p>
-    </main>
+    <Suspense fallback={<main className="min-h-dvh bg-jaune" />}>
+      <Contenu {...props} />
+    </Suspense>
   );
 }
