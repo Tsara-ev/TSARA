@@ -1,9 +1,9 @@
 import { z } from "zod";
 import { getStripe } from "@/lib/stripe";
-import { SIZES, MAX_QTY } from "@/lib/product";
+import { SIZES, MAX_QTY, type Size } from "@/lib/product";
 
 const Body = z.object({
-  size: z.enum(SIZES),
+  size: z.enum(SIZES as [Size, ...Size[]]),
   quantity: z.number().int().min(1).max(MAX_QTY),
 });
 
