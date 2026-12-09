@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Charte TSARA : source unique des couleurs (voir brand-book) */
+:root {
+  --jaune: #f4d21e;
+  --ocre: #e9a321;
+  --rouge: #e8191f;
+  --orange: #e5421c;
+  --vert: #1f9a45;
+  --etoile: #2bd43a;
+  --encre: #1c130c;
+  --creme: #fbf3dc;
+}
+
+@theme inline {
+  --color-jaune: var(--jaune);
+  --color-ocre: var(--ocre);
+  --color-rouge: var(--rouge);
+  --color-orange: var(--orange);
+  --color-vert: var(--vert);
+  --color-etoile: var(--etoile);
+  --color-encre: var(--encre);
+  --color-creme: var(--creme);
+  --font-display: var(--font-climate), Impact, sans-serif;
+  --font-affiche: var(--font-anton), Impact, sans-serif;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+}
+
+body {
+  background: var(--creme);
+  color: var(--encre);
+  font-family: var(--font-sans);
+}
