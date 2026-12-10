@@ -1,7 +1,15 @@
+import Image from "next/image";
 import { Galerie } from "./Galerie";
 import { Inscription } from "./Inscription";
+import { VideoSoiree } from "./VideoSoiree";
 
-const PHOTOS = [15, 16, 10, 20, 14, 3, 7, 12, 18, 21].map((n) => `/photos/soiree-2026-10-09-${String(n).padStart(2, "0")}.jpg`);
+const PHOTOS = [15, 29, 16, 33, 10, 28, 20, 59, 14, 31, 3, 34, 7, 39, 12, 23, 18, 21].map((n) => `/photos/soiree-2026-10-09-${String(n).padStart(2, "0")}.jpg`);
+
+const PASSEES: { date: string; titre: string; src: string; video?: string; alt: string }[] = [
+  { date: "22 août 2026", titre: "TSARA au Morex", src: "/photos/soiree-2026-08-22-plein-air.jpg", video: "/videos/soiree-2026-08-22-plein-air.mp4", alt: "Une grande foule danse en plein air sous des guirlandes lumineuses" },
+  { date: "22 août 2026", titre: "L'after : TSARA au Sketch", src: "/photos/soiree-2026-08-22-after.jpg", video: "/videos/soiree-2026-08-22-after.mp4", alt: "Aux platines, devant la banderole noire TSARA" },
+  { date: "9 octobre 2026", titre: "TSARA au Brewklyn", src: "/photos/soiree-2026-10-09-10.jpg", alt: "Le claviériste joue en live devant la banderole TSARA rouge" },
+];
 
 export function Soirees() {
   return (
@@ -10,25 +18,53 @@ export function Soirees() {
         <div>
           <h2 id="soirees-titre" className="font-display text-[clamp(2.8rem,7vw,6rem)] leading-[0.88]">Les soirées</h2>
           <p className="mt-6 max-w-[44ch] text-lg">
-            Afro, shatta, bouyon, dancehall, salegy, zouk, konpa. Des DJs, un MC, une foule qui danse ensemble. La prochaine date est en préparation.
+            Afro, shatta, bouyon, dancehall, salegy, zouk, konpa. Les DJs de TSARA aux platines, du live, et une foule qui danse ensemble. Toutes nos soirées ont affiché complet.
           </p>
         </div>
         <div className="relative rounded-2xl bg-nuit p-6 text-papier md:p-8">
           <p className="font-affiche text-2xl uppercase text-jaune">Prochaine soirée</p>
-          <p className="mt-1 font-display text-4xl leading-none">Bientôt annoncée</p>
-          <p className="mt-3 text-papier/75">Sois prévenu en premier : date, lieu, line-up, et les prochains drops.</p>
+          <p className="mt-1 font-display text-4xl leading-none">31 décembre 2026</p>
+          <p className="mt-2 font-affiche text-3xl uppercase leading-none text-rouge">TSARA &amp; Friends</p>
+          <p className="mt-2 font-semibold text-papier">Au Grand Bain, Rennes</p>
+          <p className="mt-3 text-papier/75">Une édition spéciale : les DJs de TSARA partagent les platines avec des amis proches. Sois prévenu en premier : line-up, infos pratiques, et les prochains drops.</p>
           <Inscription />
         </div>
+      </div>
+
+      <div className="mx-auto mt-20 max-w-[1240px] px-4 md:px-10">
+        <p className="font-affiche text-2xl uppercase leading-none">Nos dernières soirées</p>
+        <ol className="mt-6 grid gap-4 sm:grid-cols-3 md:gap-6">
+          {PASSEES.map((s) => (
+            <li key={s.src} className="flex flex-col gap-3">
+              <figure className="relative aspect-[4/5] overflow-hidden rounded-md bg-nuit">
+                <span className="absolute right-3 top-3 z-10 rotate-6 rounded-sm bg-rouge px-2.5 py-1 font-affiche text-lg uppercase leading-none text-blanc shadow-[0_3px_0_var(--color-nuit)]">Sold out</span>
+                {s.video ? (
+                  <VideoSoiree src={s.video} poster={s.src} label={s.alt} />
+                ) : (
+                  <Image src={s.src} alt={s.alt} fill sizes="(min-width: 640px) 30vw, 92vw" className="object-cover" />
+                )}
+              </figure>
+              <p className="font-display text-2xl leading-none">{s.titre}</p>
+              <p className="-mt-1 font-semibold text-rouge">{s.date}</p>
+            </li>
+          ))}
+        </ol>
       </div>
 
       <div className="mt-20 px-4 md:px-10">
         <div className="mx-auto flex max-w-[1240px] items-end justify-between gap-4">
           <p className="font-affiche text-2xl uppercase leading-none">
-            Dernière soirée <span className="text-rouge">· 9 octobre 2026 · Rennes</span>
+            Le 9 octobre en images <span className="text-rouge">· TSARA au Brewklyn, Rennes</span>
           </p>
         </div>
       </div>
       <Galerie photos={PHOTOS} />
+      <p className="mx-auto -mt-16 max-w-[1240px] px-4 pb-16 text-sm font-semibold text-nuit/70 md:-mt-24 md:px-10 md:pb-24">
+        Photos :{" "}
+        <a href="https://www.instagram.com/16mbro/" target="_blank" rel="noopener" className="underline hover:text-rouge">
+          Marwan Brault (@16mbro)
+        </a>
+      </p>
     </section>
   );
 }

@@ -1,0 +1,38 @@
+import "server-only";
+import { getStripe } from "./stripe";
+import { INITIAL_STOCK, SIZES, type Size } from "./product";
+
+// Le stock vivant se calcule à partir de Stripe, sans base de données :
+// stock = stock initial − t-shirts payés − t-shirts réservés (paiement en cours, 30 min max).
+// Chaque compte Stripe (test ou réel) a donc son propre stock, qui part de INITIAL_STOCK.
+
+export const RESERVATION_MIN = 30; // durée de vie d'une session de paiement Stripe (minimum autorisé)
+
+function lireTailles(meta: Record<string, string> | null | undefined, total: Record<Size, number>) {
+  // metadata.tailles = "Mx1,Lx2" (posé par /api/checkout)
+  for (const part of (meta?.tailles ?? "").split(",")) {
+    const [size, qty] = part.split("x");
+    if (SIZES.includes(size as Size)) total[size as Size] += Number(qty) || 0;
+  }
+}
+
+let cache: { t: number; stock: Record<Size, number> } | null = null;
+
+export async function getStock({ frais = false } = {}): Promise<Record<Size, number>> {
+  if (!process.env.STRIPE_SECRET_KEY) return { ...INITIAL_STOCK };
+  if (!frais && cache && Date.now() - cache.t < 10_000) return cache.stock;
+
+  const stripe = getStripe();
+  const pris = Object.fromEntries(SIZES.map((s) => [s, 0])) as Record<Size, number>;
+
+  for await (const s of stripe.checkout.sessions.list({ status: "complete", limit: 100 })) {
+    if (s.payment_status === "paid" || s.payment_status === "no_payment_required") lireTailles(s.metadata, pris);
+  }
+  for await (const s of stripe.checkout.sessions.list({ status: "open", limit: 100 })) {
+    lireTailles(s.metadata, pris);
+  }
+
+  const stock = Object.fromEntries(SIZES.map((s) => [s, Math.max(0, INITIAL_STOCK[s] - pris[s])])) as Record<Size, number>;
+  cache = { t: Date.now(), stock };
+  return stock;
+}

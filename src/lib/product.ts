@@ -2,8 +2,7 @@
 // ne jamais faire confiance à un prix envoyé par le navigateur.
 export const PRICE_EUR = 30;
 
-// Stock initial confirmé le 9 déc. 2026. Le stock vivant sera en base,
-// décrémenté par le webhook Stripe.
+// Stock initial confirmé le 9 déc. 2026. Le stock vivant est calculé depuis Stripe (lib/stock.ts).
 export const INITIAL_STOCK: Record<"S" | "M" | "L" | "XL", number> = { S: 5, M: 15, L: 15, XL: 5 };
 export type Size = keyof typeof INITIAL_STOCK;
 export const SIZES = Object.keys(INITIAL_STOCK) as Size[];

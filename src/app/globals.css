@@ -19,6 +19,7 @@
 @theme inline {
   --color-nuit: var(--nuit);
   --color-papier: var(--papier);
+  --color-blanc: var(--blanc);
   --color-rouge: var(--rouge);
   --color-rouge-sombre: var(--rouge-sombre);
   --color-jaune: var(--jaune);

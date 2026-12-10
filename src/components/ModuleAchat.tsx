@@ -4,11 +4,11 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Tee3D } from "./Tee3D";
 import { Etoile } from "./Etoile";
 import { usePanier } from "@/lib/panier";
-import { INITIAL_STOCK, PRICE_EUR, SIZES, EDITION, type Size } from "@/lib/product";
+import { PRICE_EUR, SIZES, EDITION, type Size } from "@/lib/product";
 
 export function ModuleAchat() {
   const reduit = useReducedMotion();
-  const { ajouter, ouvrir } = usePanier();
+  const { ajouter, ouvrir, stock: stockVivant } = usePanier();
   const [taille, setTaille] = useState<Size | null>(null);
   const [erreur, setErreur] = useState("");
   const [tampon, setTampon] = useState(0);
@@ -17,6 +17,10 @@ export function ModuleAchat() {
   const ajouterAuPanier = () => {
     if (!taille) {
       setErreur("Choisis d'abord ta taille, juste au-dessus.");
+      return;
+    }
+    if (stockVivant[taille] === 0) {
+      setErreur(`Le ${taille} est épuisé. Choisis une autre taille.`);
       return;
     }
     ajouter(taille);
@@ -51,12 +55,13 @@ export function ModuleAchat() {
         </div>
 
         <div>
+          <p className="mb-4 font-affiche text-2xl uppercase text-rouge">Le projet du moment</p>
           <h2 id="achat-titre" className="font-display text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.92] text-papier">
             TSARA X CLA
             <span className="block text-rouge">Un peu d&apos;amour</span>
           </h2>
           <p className="mt-5 max-w-[46ch] text-lg text-papier/80">
-            Designé par TSARA pour la collection 2027 de CLA Book, marque indépendante basée à Madagascar. Édition limitée à {EDITION} pièces. Tout l&apos;argent va aux maraudes de CLA Book : des repas pour les enfants.
+            Designé par TSARA pour « Un peu d&apos;amour », la collection 2027 de CLA Book, marque indépendante basée à Madagascar. Édition limitée à {EDITION} pièces. Et 100 % des bénéfices partent aux maraudes de CLA Book, qui vont porter des repas aux enfants dans le besoin.
           </p>
 
           <div className="mt-7 flex items-end gap-4">
@@ -69,7 +74,7 @@ export function ModuleAchat() {
             <legend className="mb-3 font-affiche text-xl uppercase tracking-wide">Ta taille</legend>
             <div className="grid grid-cols-4 border-t-2 border-dashed border-papier/50">
               {SIZES.map((s) => {
-                const stock = INITIAL_STOCK[s];
+                const stock = stockVivant[s];
                 const choisi = taille === s;
                 return (
                   <label key={s} className="relative cursor-pointer border-r-2 border-dashed border-papier/50 last:border-r-0">
@@ -131,7 +136,7 @@ export function ModuleAchat() {
           <ul className="mt-1 grid gap-2 text-sm text-papier/70 sm:grid-cols-3">
             <li className="flex items-center gap-2"><Cadenas /> Paiement sécurisé Stripe</li>
             <li className="flex items-center gap-2"><Coeur /> 100 % pour CLA Book</li>
-            <li className="flex items-center gap-2"><Colis /> Retrait gratuit à Rennes</li>
+            <li className="flex items-center gap-2"><Colis /> Retrait le 31 déc. au Grand Bain</li>
           </ul>
         </div>
       </div>

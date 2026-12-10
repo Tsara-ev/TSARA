@@ -26,7 +26,7 @@ function Face({ cote }: { cote: "devant" | "dos" }) {
         {dos ? (
           <image href="/brand/print-dos.png" x="105" y="70" width="190" height="261" style={{ mixBlendMode: "multiply" }} />
         ) : (
-          <image href="/brand/print-devant.png" x="118" y="112" width="164" height="49" style={{ mixBlendMode: "multiply" }} />
+          <image href="/brand/print-devant.png" x="115" y="112" width="170" height="36" style={{ mixBlendMode: "multiply" }} />
         )}
         <rect width="400" height="460" fill={`url(#pli-${cote})`} />
         <path d={dos ? "M150 26c16 10 84 10 100 0" : "M148 24c14 30 90 30 104 0"} stroke="#000" strokeOpacity=".18" strokeWidth="6" fill="none" />

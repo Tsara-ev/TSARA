@@ -16,9 +16,9 @@ const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
-  title: "TSARA X CLA · Un peu d'amour",
+  title: "TSARA · La fête comme on l'entend",
   description:
-    "Le t-shirt TSARA X CLA, collection 2027 « Un peu d'amour ». Tous les bénéfices pour les enfants de Madagascar.",
+    "TSARA, ce sont des soirées à Rennes où l'on danse comme en famille, sans discrimination, en prenant soin les uns des autres. Prochaines dates, photos, charte et le t-shirt solidaire TSARA X CLA.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

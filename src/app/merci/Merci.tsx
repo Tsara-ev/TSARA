@@ -37,8 +37,8 @@ export function Merci({ apercu }: { apercu: boolean }) {
         >
           Merci
         </motion.h1>
-        <p className="mt-6 text-xl">Tu fais partie du crew. Tu portes la fête, et tu la partages jusqu&apos;à Madagascar.</p>
-        <p className="mt-2 text-nuit/70">Un e-mail de confirmation arrive avec les infos de retrait ou d&apos;envoi.</p>
+        <p className="mt-6 text-xl">Merci d&apos;en être. Avec ce t-shirt, tu soutiens les maraudes de CLA Book, qui portent des repas aux enfants.</p>
+        <p className="mt-2 text-nuit/70">Tu récupères ton t-shirt le 31 décembre, à la soirée TSARA &amp; Friends au Grand Bain (Rennes). Le billet de la soirée est vendu à part. On te recontacte par e-mail ou par téléphone avec les détails.</p>
         <Link href="/" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-nuit px-6 font-semibold text-papier">Retour au site</Link>
       </div>
     </main>

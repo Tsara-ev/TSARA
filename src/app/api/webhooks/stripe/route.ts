@@ -16,7 +16,7 @@ export async function POST(request: Request) {
   if (event.type === "checkout.session.completed") {
     const session = event.data.object;
     // shortcut: on journalise seulement. Stock / e-mail / Supabase à brancher quand le process de livraison sera décidé.
-    console.log("Commande payée", session.id, session.metadata?.size, session.amount_total);
+    console.log("Commande payée", session.id, session.metadata?.tailles, session.metadata?.livraison, session.amount_total);
   }
 
   return new Response(null, { status: 200 });

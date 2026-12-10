@@ -40,6 +40,7 @@ export function TiroirPanier() {
         router.push("/commande");
         return;
       }
+      if (r.status === 409) p.rafraichirStock(); // quelqu'un a pris la dernière pièce entre-temps
       if (!r.ok || !d.url) throw new Error(d.error ?? "Le paiement n'a pas pu s'ouvrir. Réessaie.");
       window.location.assign(d.url);
     } catch (e) {
@@ -132,8 +133,8 @@ export function TiroirPanier() {
                   <div className="grid gap-2">
                     {(
                       [
-                        ["retrait", "Retrait à Rennes", "Gratuit, on te donne rendez-vous", "0 €"],
-                        ["envoi", "Envoi postal", "Hors Rennes, tarif affiché au paiement", "à venir"],
+                        // Pour l'instant, seulement le retrait à la soirée du 31 décembre (pas d'envoi postal).
+                        ["retrait", "Retrait le 31 décembre", "À la soirée TSARA & Friends, au Grand Bain (Rennes). Le billet de la soirée est vendu à part.", "0 €"],
                       ] as const
                     ).map(([v, t, s, prix]) => (
                       <label key={v} className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border-2 border-nuit/15 bg-white px-4 py-2 has-checked:border-nuit has-focus-visible:outline-3 has-focus-visible:outline-rouge">
@@ -159,7 +160,7 @@ export function TiroirPanier() {
                   <span className="text-nuit/70">Total</span>
                   <span className="font-display text-3xl tabular-nums">{p.sousTotal} €</span>
                 </div>
-                <p className="mt-1 text-sm text-nuit/60">Tout l&apos;argent va aux maraudes de CLA Book à Madagascar.</p>
+                <p className="mt-1 text-sm text-nuit/60">100 % des bénéfices vont aux maraudes de CLA Book.</p>
                 <motion.button
                   type="button"
                   onClick={payer}

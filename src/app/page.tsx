@@ -3,6 +3,7 @@ import { ModuleAchat } from "@/components/ModuleAchat";
 import { Cause } from "@/components/Cause";
 import { Manifeste } from "@/components/Manifeste";
 import { Soirees } from "@/components/Soirees";
+import { Charte } from "@/components/Charte";
 import { PiedDePage } from "@/components/PiedDePage";
 import { BarreAchatMobile } from "@/components/BarreAchatMobile";
 
@@ -11,10 +12,11 @@ export default function Accueil() {
     <>
       <main>
         <Affiche />
+        <Manifeste />
+        <Charte />
+        <Soirees />
         <ModuleAchat />
         <Cause />
-        <Manifeste />
-        <Soirees />
       </main>
       <PiedDePage />
       <BarreAchatMobile />

@@ -30,8 +30,8 @@ export function ApercuPaiement() {
                   </li>
                 ))}
                 <li className="flex items-center justify-between px-4 text-nuit/70">
-                  <span>{p.livraison === "retrait" ? "Retrait à Rennes" : "Envoi postal"}</span>
-                  <span>{p.livraison === "retrait" ? "0 €" : "tarif à venir"}</span>
+                  <span>Retrait le 31 déc. au Grand Bain</span>
+                  <span>0 €</span>
                 </li>
                 <li className="flex items-baseline justify-between border-t-2 border-dashed border-nuit/30 px-4 pt-3">
                   <span>Total</span>
@@ -44,7 +44,6 @@ export function ApercuPaiement() {
           <section aria-label="Paiement" className="rounded-2xl bg-white p-6 shadow-[0_20px_50px_-30px_rgb(0_0_0/0.5)]">
             <fieldset disabled className="grid gap-4 opacity-90">
               <Champ label="E-mail" placeholder="toi@exemple.fr" />
-              {p.livraison === "envoi" && <Champ label="Adresse de livraison" placeholder="Rue, code postal, ville" />}
               <Champ label="Téléphone (pour le retrait)" placeholder="06 00 00 00 00" />
               <Champ label="Carte" placeholder="Saisie sécurisée par Stripe" />
             </fieldset>

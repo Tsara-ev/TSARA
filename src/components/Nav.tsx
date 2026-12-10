@@ -12,9 +12,10 @@ export function Nav() {
           TSARA
         </Link>
         <div className="flex items-center gap-1 rounded-full bg-nuit/85 p-1 text-sm font-semibold backdrop-blur-md md:gap-2">
+          <Link href="/#tsara" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">TSARA</Link>
           <Link href="/#soirees" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 sm:block">Soirées</Link>
+          <Link href="/charte" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">Charte</Link>
           <Link href="/#t-shirt" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 sm:block">Le t-shirt</Link>
-          <Link href="/#cause" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">Madagascar</Link>
           <button
             type="button"
             onClick={ouvrir}

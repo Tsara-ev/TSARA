@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export function PiedDePage() {
   return (
     <footer className="bg-rouge text-nuit">
@@ -6,7 +8,7 @@ export function PiedDePage() {
         <p className="font-display text-[clamp(4rem,21vw,20rem)] leading-[0.78] tracking-[-0.02em]" aria-label="TSARA">TSARA</p>
       </div>
       <div className="flex flex-col gap-2 px-4 pt-6 pb-28 text-sm md:pb-10 font-semibold md:flex-row md:justify-between md:px-10">
-        <p>La fête comme on l&apos;entend · Rennes</p>
+        <p>La fête comme on l&apos;entend · Rennes · <Link href="/charte" className="underline">Notre charte</Link></p>
         <p>T-shirt TSARA X CLA · Collection 2027 « Un peu d&apos;amour » de CLA Book</p>
         <p>© 2026 TSARA</p>
       </div>
