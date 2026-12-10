@@ -57,7 +57,11 @@ export function Cause() {
           Ici, tu portes un t-shirt. Là-bas, des enfants reçoivent un repas. C&apos;est le même geste.
         </p>
       </div>
-      <div className="flex flex-col items-center gap-4 bg-papier px-4 py-8 text-nuit md:flex-row md:justify-center md:gap-10">
+      <div className="flex flex-col items-center gap-6 bg-papier px-4 py-10 text-nuit md:flex-row md:justify-center md:gap-12">
+        <a href="https://clabook.com" target="_blank" rel="noopener" aria-label="CLA Book, le site de la marque" className="transition-transform duration-200 ease-out hover:-rotate-3 hover:scale-105">
+          <Image src="/brand/cla-logo-noir.png" alt="Logo CLA" width={316} height={248} className="h-28 w-auto md:h-36" />
+        </a>
+        <span className="hidden h-24 w-[3px] bg-nuit md:block" aria-hidden />
         <Image src="/brand/fitiavana-1.png" alt="Fitiavana kely, en calligraphie" width={900} height={600} className="h-24 w-auto mix-blend-multiply md:h-32" />
         <p className="font-affiche text-[clamp(1.4rem,2.6vw,2.2rem)] uppercase leading-none">
           « Un peu d&apos;amour »

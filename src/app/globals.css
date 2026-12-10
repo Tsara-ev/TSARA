@@ -31,6 +31,9 @@
   --font-sans: var(--font-archivo), system-ui, sans-serif;
 }
 
+/* Climate Crisis toujours en capitales (décision du 11 déc. 2026) */
+.font-display { text-transform: uppercase; }
+
 html { background: var(--nuit); overflow-x: clip; }
 body {
   background: var(--nuit);

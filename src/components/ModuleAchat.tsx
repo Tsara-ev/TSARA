@@ -1,4 +1,5 @@
 "use client";
+import Image from "next/image";
 import { useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Tee3D } from "./Tee3D";
@@ -60,6 +61,15 @@ export function ModuleAchat() {
             TSARA X CLA
             <span className="block text-rouge">Un peu d&apos;amour</span>
           </h2>
+          <a
+            href="https://www.instagram.com/cla.book/"
+            target="_blank"
+            rel="noopener"
+            className="mt-5 inline-flex items-center gap-3 text-sm font-semibold text-papier/70 transition-colors hover:text-papier"
+          >
+            En collaboration avec
+            <Image src="/brand/cla-logo-blanc.png" alt="CLA Book" width={316} height={248} className="h-12 w-auto" />
+          </a>
           <p className="mt-5 max-w-[46ch] text-lg text-papier/80">
             Designé par TSARA pour « Un peu d&apos;amour », la collection 2027 de CLA Book, marque indépendante basée à Madagascar. Édition limitée à {EDITION} pièces. Et 100 % des bénéfices partent aux maraudes de CLA Book, qui vont porter des repas aux enfants dans le besoin.
           </p>

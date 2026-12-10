@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { Galerie } from "./Galerie";
 import { Inscription } from "./Inscription";
+import { Reseaux } from "./Reseaux";
 import { VideoSoiree } from "./VideoSoiree";
 
 const PHOTOS = [15, 29, 16, 33, 10, 28, 20, 59, 14, 31, 3, 34, 7, 39, 12, 23, 18, 21].map((n) => `/photos/soiree-2026-10-09-${String(n).padStart(2, "0")}.jpg`);
@@ -8,7 +9,7 @@ const PHOTOS = [15, 29, 16, 33, 10, 28, 20, 59, 14, 31, 3, 34, 7, 39, 12, 23, 18
 const PASSEES: { date: string; titre: string; src: string; video?: string; alt: string }[] = [
   { date: "22 août 2026", titre: "TSARA au Morex", src: "/photos/soiree-2026-08-22-plein-air.jpg", video: "/videos/soiree-2026-08-22-plein-air.mp4", alt: "Une grande foule danse en plein air sous des guirlandes lumineuses" },
   { date: "22 août 2026", titre: "L'after : TSARA au Sketch", src: "/photos/soiree-2026-08-22-after.jpg", video: "/videos/soiree-2026-08-22-after.mp4", alt: "Aux platines, devant la banderole noire TSARA" },
-  { date: "9 octobre 2026", titre: "TSARA au Brewklyn", src: "/photos/soiree-2026-10-09-10.jpg", alt: "Le claviériste joue en live devant la banderole TSARA rouge" },
+  { date: "9 octobre 2026", titre: "TSARA au Brewklyn", src: "/photos/soiree-2026-10-09-10.jpg", video: "/videos/soiree-2026-10-09-recap.mp4", alt: "Récap vidéo de la soirée : la foule danse sous les lumières rouges" },
 ];
 
 export function Soirees() {
@@ -25,9 +26,22 @@ export function Soirees() {
           <p className="font-affiche text-2xl uppercase text-jaune">Prochaine soirée</p>
           <p className="mt-1 font-display text-4xl leading-none">31 décembre 2026</p>
           <p className="mt-2 font-affiche text-3xl uppercase leading-none text-rouge">TSARA &amp; Friends</p>
-          <p className="mt-2 font-semibold text-papier">Au Grand Bain, Rennes</p>
-          <p className="mt-3 text-papier/75">Une édition spéciale : les DJs de TSARA partagent les platines avec des amis proches. Sois prévenu en premier : line-up, infos pratiques, et les prochains drops.</p>
+          <p className="mt-2 font-semibold text-papier">Au Grand Bain, Rennes · de 22h à 6h</p>
+          <p className="mt-3 text-papier/75">Une édition spéciale : Offleed, Ras P et Ced Emperor partagent les platines avec deux amis proches, Soas et Heatfool.</p>
+          <a
+            href="https://shotgun.live/events/tsara-friends"
+            target="_blank"
+            rel="noopener"
+            className="mt-5 flex min-h-14 items-center justify-center gap-3 rounded-full bg-rouge px-6 font-affiche text-2xl uppercase text-blanc shadow-[0_4px_0_var(--color-papier)] transition-transform duration-150 ease-out hover:-translate-y-0.5 active:translate-y-1 active:shadow-none"
+          >
+            Prendre ma place
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+          </a>
+          <p className="mt-2 text-center text-sm text-papier/60">Billetterie sur Shotgun · places limitées</p>
+          <p className="mt-6 text-papier/75">Sois prévenu en premier des prochaines soirées et des prochains drops :</p>
           <Inscription />
+          <p className="mt-6 text-sm font-semibold text-papier/75">Et toutes les nouvelles au quotidien :</p>
+          <Reseaux className="mt-3 text-sm text-papier" />
         </div>
       </div>
 
