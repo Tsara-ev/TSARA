@@ -6,11 +6,13 @@ import { VideoSoiree } from "./VideoSoiree";
 
 const PHOTOS = [15, 29, 16, 33, 10, 28, 20, 59, 14, 31, 3, 34, 7, 39, 12, 23, 18, 21].map((n) => `/photos/soiree-2026-10-09-${String(n).padStart(2, "0")}.jpg`);
 
-// credit : qui a filmé et monté la vidéo (pseudo Instagram, sans @).
-const PASSEES: { date: string; titre: string; src: string; video?: string; credit?: string; alt: string }[] = [
-  { date: "22 août 2026", titre: "TSARA au Morex", src: "/photos/soiree-2026-08-22-plein-air.jpg", video: "/videos/soiree-2026-08-22-plein-air.mp4", credit: "rbcvision_", alt: "Une grande foule danse en plein air sous des guirlandes lumineuses" },
+// credit : qui a filmé la vidéo (pseudo Instagram, sans @). invites : les guests de la soirée.
+type Invite = { nom: string; insta: string; role: string };
+const SUPERHERO: Invite = { nom: "Superhero", insta: "superhero_944", role: "en live kompa gouyad au clavier" };
+const PASSEES: { date: string; titre: string; src: string; video?: string; credit?: string; invites?: Invite[]; alt: string }[] = [
+  { date: "22 août 2026", titre: "TSARA au Morex", src: "/photos/soiree-2026-08-22-plein-air.jpg", video: "/videos/soiree-2026-08-22-plein-air.mp4", credit: "rbcvision_", invites: [SUPERHERO], alt: "Une grande foule danse en plein air sous des guirlandes lumineuses" },
   { date: "22 août 2026", titre: "L'after : TSARA au Sketch", src: "/photos/soiree-2026-08-22-after.jpg", video: "/videos/soiree-2026-08-22-after.mp4", alt: "Aux platines, devant la banderole noire TSARA" },
-  { date: "9 octobre 2026", titre: "TSARA au Brewklyn", src: "/photos/soiree-2026-10-09-10.jpg", video: "/videos/soiree-2026-10-09-recap.mp4", credit: "volcavisuel", alt: "Récap vidéo de la soirée : la foule danse sous les lumières rouges" },
+  { date: "9 octobre 2026", titre: "TSARA au Brewklyn", src: "/photos/soiree-2026-10-09-10.jpg", video: "/videos/soiree-2026-10-09-recap.mp4", credit: "volcavisuel", invites: [{ nom: "Sugar Tantine", insta: "sugartantine", role: "en invitée" }, SUPERHERO], alt: "Récap vidéo de la soirée : la foule danse sous les lumières rouges" },
 ];
 
 export function Soirees() {
@@ -61,6 +63,20 @@ export function Soirees() {
               </figure>
               <p className="font-display text-2xl leading-none">{s.titre}</p>
               <p className="-mt-1 font-semibold text-rouge">{s.date}</p>
+              {s.invites && (
+                <p className="-mt-2 text-nuit/80">
+                  Avec{" "}
+                  {s.invites.map((i, n) => (
+                    <span key={i.insta}>
+                      {n > 0 && (n === s.invites!.length - 1 ? ", et " : ", ")}
+                      <a href={`https://www.instagram.com/${i.insta}/`} target="_blank" rel="noopener" className="font-semibold underline hover:text-rouge">
+                        {i.nom}
+                      </a>{" "}
+                      {i.role}
+                    </span>
+                  ))}
+                </p>
+              )}
               {s.credit && (
                 <p className="-mt-2 text-sm text-nuit/60">
                   Vidéo :{" "}
