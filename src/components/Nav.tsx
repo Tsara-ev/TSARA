@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useRef } from "react";
 import { motion, AnimatePresence, animate, useReducedMotion } from "motion/react";
 import { usePanier } from "@/lib/panier";
+import { HYMNE } from "@/lib/sons";
 
 export function Nav() {
   const { nombre, ouvrir, pulsation } = usePanier();
@@ -22,6 +23,7 @@ export function Nav() {
         <div className="flex items-center gap-1 rounded-full bg-nuit/85 p-1 text-sm font-semibold backdrop-blur-md md:gap-2">
           <Link href="/#tsara" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">TSARA</Link>
           <Link href="/#soirees" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 sm:block">Soirées</Link>
+          {HYMNE && <Link href="/#hymne" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">Hymne</Link>}
           <Link href="/charte" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">Charte</Link>
           <Link href="/#t-shirt" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 sm:block">Le t-shirt</Link>
           <button
