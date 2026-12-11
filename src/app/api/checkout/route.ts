@@ -1,20 +1,23 @@
 import { z } from "zod";
 import { getStripe } from "@/lib/stripe";
 import { getStock, RESERVATION_MIN } from "@/lib/stock";
-import { SIZES, MAX_QTY, type Size } from "@/lib/product";
+import { SIZES, MAX_QTY, RETRAITS, retraitRennesOuvert, type Size } from "@/lib/product";
 
 const Body = z.object({
   items: z
     .array(z.object({ size: z.enum(SIZES as [Size, ...Size[]]), qty: z.number().int().min(1).max(MAX_QTY) }))
     .min(1)
     .max(SIZES.length),
-  delivery: z.literal("retrait"), // retrait seul, le 31 décembre à la soirée
+  delivery: z.enum(["retrait", "rennes"]),
 });
 
 export async function POST(request: Request) {
   const parsed = Body.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return Response.json({ error: "Panier invalide." }, { status: 400 });
   const { items, delivery } = parsed.data;
+  if (delivery === "rennes" && !retraitRennesOuvert()) {
+    return Response.json({ error: "Le retrait à Rennes avant Noël est terminé : choisis le retrait du 31 décembre." }, { status: 400 });
+  }
 
   // Stock vivant, recalculé depuis Stripe (ventes payées + paiements en cours).
   // shortcut: deux paiements lancés à la même seconde pour la dernière pièce peuvent passer tous les deux ; acceptable à 40 pièces.
@@ -41,7 +44,7 @@ export async function POST(request: Request) {
     line_items: items.map(({ qty }) => ({ price: process.env.STRIPE_PRICE_ID!, quantity: qty })),
     metadata: { tailles: items.map((i) => `${i.size}x${i.qty}`).join(","), livraison: delivery },
     custom_text: {
-      submit: { message: "Retrait le 31 décembre, à la soirée TSARA & Friends au Grand Bain (Rennes). Le t-shirt n'inclut pas le billet de la soirée. Pas d'envoi postal pour l'instant." },
+      submit: { message: RETRAITS[delivery].stripe },
     },
     phone_number_collection: { enabled: true },
     success_url: `${origin}/merci?session_id={CHECKOUT_SESSION_ID}`,

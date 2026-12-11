@@ -1,9 +1,9 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { INITIAL_STOCK, MAX_QTY, PRICE_EUR, type Size } from "./product";
+import { INITIAL_STOCK, MAX_QTY, PRICE_EUR, RETRAITS, retraitRennesOuvert, type Livraison, type Size } from "./product";
 
 export type Ligne = { size: Size; qty: number };
-export type Livraison = "retrait"; // envoi postal retiré tant que son tarif n'est pas fixé
+export type { Livraison };
 
 type Panier = {
   lignes: Ligne[];
@@ -68,7 +68,7 @@ export function PanierProvider({ children }: { children: React.ReactNode }) {
       if (brut) {
         const d = JSON.parse(brut);
         if (Array.isArray(d.lignes)) setLignes(d.lignes.filter((l: Ligne) => l.size in INITIAL_STOCK));
-        if (d.livraison === "retrait") setLivraison(d.livraison);
+        if (d.livraison in RETRAITS && (d.livraison !== "rennes" || retraitRennesOuvert())) setLivraison(d.livraison);
       }
     } catch {}
   }, []);

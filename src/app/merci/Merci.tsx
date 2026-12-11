@@ -1,17 +1,24 @@
 "use client";
 import Link from "next/link";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "motion/react";
 import { usePanier, CLE_PANIER } from "@/lib/panier";
 import { Etoile } from "@/components/Etoile";
+import type { Livraison } from "@/lib/product";
 
 export function Merci({ apercu }: { apercu: boolean }) {
   const { vider } = usePanier();
+  const [livraison, setLivraison] = useState<Livraison>("retrait");
+  /* eslint-disable react-hooks/set-state-in-effect */
   useEffect(() => {
-    // Après un retour de Stripe la page est rechargée : on vide aussi la sauvegarde avant sa restauration.
-    try { localStorage.removeItem(CLE_PANIER); } catch {}
+    // Après un retour de Stripe la page est rechargée : on lit le mode de retrait choisi, puis on vide la sauvegarde.
+    try {
+      if (JSON.parse(localStorage.getItem(CLE_PANIER) ?? "{}").livraison === "rennes") setLivraison("rennes");
+      localStorage.removeItem(CLE_PANIER);
+    } catch {}
     vider();
   }, [vider]);
+  /* eslint-enable react-hooks/set-state-in-effect */
 
   return (
     <main className="relative grid min-h-dvh place-items-center overflow-hidden bg-jaune px-6 text-center text-nuit">
@@ -38,7 +45,11 @@ export function Merci({ apercu }: { apercu: boolean }) {
           Merci
         </motion.h1>
         <p className="mt-6 text-xl">Merci d&apos;en être. Avec ce t-shirt, tu soutiens les maraudes de CLA Book, qui portent des repas aux enfants.</p>
-        <p className="mt-2 text-nuit/70">Tu récupères ton t-shirt le 31 décembre, à la soirée TSARA &amp; Friends au Grand Bain (Rennes). Le billet de la soirée est vendu à part. On te recontacte par e-mail ou par téléphone avec les détails.</p>
+        <p className="mt-2 text-nuit/70">
+          {livraison === "rennes"
+            ? "Tu récupères ton t-shirt en main propre à Rennes, avant le 25 décembre. On te contacte par e-mail ou par téléphone pour fixer le lieu ensemble."
+            : "Tu récupères ton t-shirt le 31 décembre, à la soirée TSARA & Friends au Grand Bain (Rennes). Le billet de la soirée est vendu à part. On te recontacte par e-mail ou par téléphone avec les détails."}
+        </p>
         <Link href="/" className="mt-8 inline-flex min-h-12 items-center rounded-full bg-nuit px-6 font-semibold text-papier">Retour au site</Link>
       </div>
     </main>

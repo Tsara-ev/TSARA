@@ -8,10 +8,12 @@ import { Coeurs } from "./Coeurs";
 import { Etoile } from "./Etoile";
 import { usePanier } from "@/lib/panier";
 import { PRICE_EUR, SIZES, EDITION, type Size } from "@/lib/product";
+import { useRetraitRennes } from "@/lib/useRetraitRennes";
 
 export function ModuleAchat() {
   const reduit = useReducedMotion();
   const { ajouter, ouvrir, stock: stockVivant } = usePanier();
+  const rennesOuvert = useRetraitRennes();
   const [taille, setTaille] = useState<Size | null>(null);
   const [erreur, setErreur] = useState("");
   const tee = useRef<TeeCommande | null>(null);
@@ -77,6 +79,11 @@ export function ModuleAchat() {
           <p className="mt-5 max-w-[46ch] text-lg text-papier/80">
             Designé par TSARA pour « Un peu d&apos;amour », la collection 2027 de CLA Book, marque indépendante basée à Madagascar. Édition limitée à {EDITION} pièces. Et 100 % des bénéfices partent aux maraudes de CLA Book, qui vont porter des repas aux enfants dans le besoin.
           </p>
+          {rennesOuvert && (
+            <p className="mt-3 max-w-[46ch] text-lg font-semibold text-papier">
+              Une idée de cadeau qui fait du bien : à Rennes, tu peux le récupérer en main propre avant le 25 décembre.
+            </p>
+          )}
 
           <div className="mt-7 flex items-end gap-4">
             <span className="whitespace-nowrap font-display text-6xl leading-none text-papier">{PRICE_EUR} €</span>
@@ -151,7 +158,7 @@ export function ModuleAchat() {
           <ul className="mt-1 grid gap-2 text-sm text-papier/70 sm:grid-cols-3">
             <li className="flex items-center gap-2"><Cadenas /> Paiement sécurisé Stripe</li>
             <li className="flex items-center gap-2"><Coeur /> 100 % pour CLA Book</li>
-            <li className="flex items-center gap-2"><Colis /> Retrait le 31 déc. au Grand Bain</li>
+            <li className="flex items-center gap-2"><Colis /> {rennesOuvert ? "À Rennes avant Noël ou le 31 déc." : "Retrait le 31 déc. au Grand Bain"}</li>
           </ul>
         </div>
       </div>
