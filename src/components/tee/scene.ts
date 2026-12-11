@@ -14,6 +14,8 @@ export type TeeScene = {
   poser: () => void;
   /** Petit saut, quand on choisit sa taille. */
   sauter: () => void;
+  /** Zoom sur la poitrine (oui) ou retour à la vue entière (non). */
+  zoomer: (oui: boolean) => void;
   actif: (oui: boolean) => void;
   detruire: () => void;
 };
@@ -215,7 +217,7 @@ function ombreAuSol() {
 
 export async function creerScene(
   canvas: HTMLCanvasElement,
-  { onCote, reduit }: { onCote: (c: Cote) => void; reduit: boolean },
+  { onCote, onZoom, reduit }: { onCote: (c: Cote) => void; onZoom?: (zoome: boolean) => void; reduit: boolean },
 ): Promise<TeeScene> {
   const [maillage, devant, dos] = await Promise.all([
     chargerMaillage(),
@@ -301,40 +303,138 @@ export async function creerScene(
   ro.observe(canvas);
   taille();
 
+  // Zoom : on rapproche la caméra d'un point du t-shirt (foyer), qu'on peut ensuite déplacer.
+  const ZOOM_MAX = 4.2, RECUL = 2.75, FOYER_Y = 0.04;
+  let zoom = 1, zoomCible = 1;
+  const foyer = new THREE.Vector2(0, FOYER_Y), foyerCible = foyer.clone();
+  let zoomeAnnonce = false;
+  // Le point du plan du t-shirt sous le doigt, en mètres.
+  const pointSous = (cx: number, cy: number) => {
+    const r = canvas.getBoundingClientRect();
+    const nx = ((cx - r.left) / r.width) * 2 - 1, ny = 1 - ((cy - r.top) / r.height) * 2;
+    const demi = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (RECUL / zoom);
+    return new THREE.Vector2(foyer.x + nx * demi * camera.aspect, foyer.y + ny * demi);
+  };
+  const viser = (z: number, cx?: number, cy?: number) => {
+    const avantZ = zoomCible;
+    zoomCible = THREE.MathUtils.clamp(z, 1, ZOOM_MAX);
+    if (zoomCible > 1.05 && avantZ <= 1.05) faceProche();
+    if (zoomCible <= 1.01) foyerCible.set(0, FOYER_Y);
+    else if (cx !== undefined && cy !== undefined) {
+      // Le point visé reste sous le doigt pendant le zoom.
+      const p = pointSous(cx, cy);
+      foyerCible.copy(p).addScaledVector(foyerCible.clone().sub(p), avantZ / zoomCible);
+    }
+    borner();
+    demarrer();
+  };
+  const borner = () => {
+    foyerCible.x = THREE.MathUtils.clamp(foyerCible.x, -0.34, 0.34);
+    foyerCible.y = THREE.MathUtils.clamp(foyerCible.y, -0.3, 0.5);
+  };
+  const zoome = () => zoomCible > 1.05;
+  // Pour regarder un détail, le t-shirt se pose de face (ou de dos), sans élan.
+  const faceProche = () => {
+    if (glisse) return;
+    cible = Math.round(angle / Math.PI) * Math.PI;
+  };
+
+  const doigts = new Map<number, { x: number; y: number }>();
+  let pince: { d: number; z: number } | null = null;
+  let dernierTap = 0;
+  const ecart = () => {
+    const [a, b] = [...doigts.values()];
+    return { d: Math.hypot(a.x - b.x, a.y - b.y), x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+  };
+
   const bas = (e: PointerEvent) => {
     canvas.setPointerCapture(e.pointerId);
-    glisse = { x: e.clientX, y: e.clientY, t: performance.now() };
-    cible = null;
-    vitesse = 0;
+    doigts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (doigts.size === 2) {
+      pince = { d: ecart().d, z: zoomCible };
+      glisse = null;
+      return;
+    }
+    // Double tap / double clic : zoom sur le détail, ou retour à la vue entière.
+    const now = performance.now();
+    if (now - dernierTap < 300) {
+      dernierTap = 0;
+      viser(zoome() ? 1 : 2.8, e.clientX, e.clientY);
+      return;
+    }
+    dernierTap = now;
+    glisse = { x: e.clientX, y: e.clientY, t: now };
+    if (!zoome()) {
+      cible = null;
+      vitesse = 0;
+    }
     demarrer();
   };
   const bouge = (e: PointerEvent) => {
+    if (!doigts.has(e.pointerId)) return;
+    doigts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pince && doigts.size === 2) {
+      const { d, x, y } = ecart();
+      viser(pince.z * (d / pince.d), x, y);
+      return;
+    }
     if (!glisse) return;
     const now = performance.now();
+    if (zoome()) {
+      // Zoomé, le doigt promène la vue sur le tissu.
+      const r = canvas.getBoundingClientRect();
+      const parPx = (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * (RECUL / zoom)) / r.height;
+      foyerCible.x -= (e.clientX - glisse.x) * parPx;
+      foyerCible.y += (e.clientY - glisse.y) * parPx;
+      borner();
+      glisse = { x: e.clientX, y: e.clientY, t: now };
+      return;
+    }
     const dx = ((e.clientX - glisse.x) / canvas.clientWidth) * Math.PI * 1.6;
     angle += dx;
     vitesse = dx / Math.max((now - glisse.t) / 1000, 0.008);
     inclinaisonCible = THREE.MathUtils.clamp(((e.clientY - canvas.getBoundingClientRect().top) / canvas.clientHeight - 0.5) * 0.3, -0.15, 0.15);
     glisse = { x: e.clientX, y: e.clientY, t: now };
   };
-  const haut = () => {
+  const haut = (e: PointerEvent) => {
+    doigts.delete(e.pointerId);
+    if (doigts.size < 2) pince = null;
     if (!glisse) return;
     glisse = null;
     inclinaisonCible = 0;
+    if (zoome()) return;
     // On suit l'élan, puis on se pose sur la face la plus proche.
     const projete = angle + vitesse * 0.35;
     cible = Math.round(projete / Math.PI) * Math.PI;
     repos = performance.now();
   };
+  // Molette : pincement du trackpad (ctrl) ou molette une fois zoomé ; sinon la page défile.
+  const molette = (e: WheelEvent) => {
+    if (!e.ctrlKey && !zoome()) return;
+    e.preventDefault();
+    viser(zoomCible * Math.exp(-e.deltaY * (e.ctrlKey ? 0.012 : 0.0025)), e.clientX, e.clientY);
+  };
   canvas.addEventListener("pointerdown", bas);
   canvas.addEventListener("pointermove", bouge);
   canvas.addEventListener("pointerup", haut);
   canvas.addEventListener("pointercancel", haut);
+  canvas.addEventListener("wheel", molette, { passive: false });
 
   let avant = performance.now();
   const image = (now: number) => {
     const dt = Math.min((now - avant) / 1000, 0.05);
     avant = now;
+    // Caméra : se rapproche du foyer en douceur.
+    const k = reduit ? 1 : Math.min(dt * 9, 1);
+    zoom += (zoomCible - zoom) * k;
+    foyer.lerp(foyerCible, k);
+    camera.position.set(foyer.x, 0.16 + (foyer.y - FOYER_Y), RECUL / zoom);
+    camera.lookAt(foyer.x, foyer.y, 0);
+    if (zoome() !== zoomeAnnonce) {
+      zoomeAnnonce = zoome();
+      onZoom?.(zoomeAnnonce);
+    }
+    if (zoome()) repos = now; // pas de tour automatique pendant qu'on regarde un détail
     if (!glisse) {
       if (cible !== null) {
         // Ressort amorti vers la face visée.
@@ -384,6 +484,12 @@ export async function creerScene(
 
   return {
     envoler() {
+      // On revient à la vue entière d'un coup, pour photographier tout le t-shirt.
+      zoom = zoomCible = 1;
+      foyer.set(0, FOYER_Y);
+      foyerCible.copy(foyer);
+      camera.position.set(0, 0.16, RECUL);
+      camera.lookAt(0, FOYER_Y, 0);
       mannequin.forEach((o) => (o.visible = false));
       habit.position.y = 0;
       habit.rotation.y = 0;
@@ -404,6 +510,17 @@ export async function creerScene(
         hv = 0;
         tour = -Math.PI * 2;
         tv = 0;
+      }
+      demarrer();
+    },
+    zoomer(oui) {
+      if (oui) {
+        faceProche();
+        zoomCible = 2.6;
+        foyerCible.set(0, Math.cos(angle) >= 0 ? DEVANT.y : DOS.y);
+      } else {
+        zoomCible = 1;
+        foyerCible.set(0, FOYER_Y);
       }
       demarrer();
     },
@@ -445,6 +562,7 @@ export async function creerScene(
       canvas.removeEventListener("pointermove", bouge);
       canvas.removeEventListener("pointerup", haut);
       canvas.removeEventListener("pointercancel", haut);
+      canvas.removeEventListener("wheel", molette);
       scene.traverse((o) => {
         if (o instanceof THREE.Mesh) {
           o.geometry.dispose();

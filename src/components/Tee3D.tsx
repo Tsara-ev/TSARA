@@ -137,6 +137,7 @@ export function Tee3D({ commande }: { commande?: React.RefObject<TeeCommande | n
   const scene = useRef<TeeScene | null>(null);
   const [etat, setEtat] = useState<"attente" | "pret" | "repli">("attente");
   const [cote, setCote] = useState<Cote>("devant");
+  const [zoome, setZoome] = useState(false);
 
   useEffect(() => {
     const el = boite.current;
@@ -149,7 +150,7 @@ export function Tee3D({ commande }: { commande?: React.RefObject<TeeCommande | n
         if (!e.isIntersecting || lance) return;
         lance = true;
         import("./tee/scene")
-          .then((m) => m.creerScene(toile.current!, { onCote: setCote, reduit: !!reduit }))
+          .then((m) => m.creerScene(toile.current!, { onCote: setCote, onZoom: setZoome, reduit: !!reduit }))
           .then((s) => {
             if (annule) return s.detruire();
             scene.current = s;
@@ -190,9 +191,21 @@ export function Tee3D({ commande }: { commande?: React.RefObject<TeeCommande | n
         <canvas
           ref={toile}
           role="img"
-          aria-label={`Le t-shirt TSARA X CLA en 3D sur un buste de mannequin, vu ${cote === "devant" ? "de face" : "de dos"}. Fais-le tourner au doigt.`}
-          className={`absolute inset-0 h-full w-full cursor-grab touch-pan-y select-none transition-opacity duration-700 active:cursor-grabbing ${etat === "pret" ? "opacity-100" : "opacity-0"}`}
+          aria-label={`Le t-shirt TSARA X CLA en 3D sur un buste de mannequin, vu ${cote === "devant" ? "de face" : "de dos"}${zoome ? ", de près" : ""}. Fais-le tourner au doigt, pince ou double-tape pour zoomer.`}
+          data-lenis-prevent={zoome ? "" : undefined}
+          className={`absolute inset-0 h-full w-full select-none transition-opacity duration-700 ${zoome ? "cursor-move touch-none rounded-[28px]" : "cursor-grab touch-pan-y active:cursor-grabbing"} ${etat === "pret" ? "opacity-100" : "opacity-0"}`}
         />
+        {etat === "pret" && (
+          <button
+            type="button"
+            onClick={() => scene.current?.zoomer(!zoome)}
+            aria-pressed={zoome}
+            aria-label={zoome ? "Revenir à la vue entière" : "Zoomer sur le tirage"}
+            className="absolute right-2 top-2 grid h-11 w-11 place-items-center rounded-full bg-papier text-nuit shadow-lg transition-transform duration-150 ease-out active:scale-[0.94]"
+          >
+            <Loupe moins={zoome} />
+          </button>
+        )}
       </div>
       <div className="flex items-center gap-2 font-affiche text-lg" role="group" aria-label="Voir le t-shirt">
         {(["devant", "dos"] as const).map((c) => (
@@ -206,8 +219,20 @@ export function Tee3D({ commande }: { commande?: React.RefObject<TeeCommande | n
             {c}
           </button>
         ))}
-        <span className="ml-2 font-sans text-sm text-papier/60">ou fais-le tourner au doigt</span>
+        <span className="ml-2 font-sans text-sm text-papier/60">
+          {zoome ? "glisse pour explorer, double-tape pour revenir" : "fais-le tourner, pince ou double-tape pour zoomer"}
+        </span>
       </div>
     </div>
+  );
+}
+
+function Loupe({ moins }: { moins: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden>
+      <circle cx="10.5" cy="10.5" r="6.5" />
+      <path d="m15.5 15.5 5 5M7.5 10.5h6" />
+      {!moins && <path d="M10.5 7.5v6" />}
+    </svg>
   );
 }
