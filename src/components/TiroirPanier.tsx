@@ -93,6 +93,8 @@ export function TiroirPanier() {
                   </div>
                 </div>
               ) : (
+                <>
+                <MotDoux pulsation={p.pulsation} />
                 <ul className="grid gap-4">
                   <AnimatePresence initial={false}>
                     {p.lignes.map((l) => (
@@ -125,6 +127,7 @@ export function TiroirPanier() {
                     ))}
                   </AnimatePresence>
                 </ul>
+                </>
               )}
 
               {p.lignes.length > 0 && (
@@ -177,5 +180,48 @@ export function TiroirPanier() {
         </>
       )}
     </AnimatePresence>
+  );
+}
+
+// Le mot doux en tête du panier : merci, et où va l'amour qu'on vient d'y mettre.
+function MotDoux({ pulsation }: { pulsation: number }) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, delay: 0.15, ease: [0.23, 1, 0.32, 1] }}
+      className="mb-5 overflow-hidden rounded-2xl bg-white px-5 pt-4 pb-5 text-center shadow-[0_6px_20px_-12px_rgb(0_0_0/0.4)]"
+    >
+      <motion.svg
+        key={pulsation}
+        viewBox="0 0 24 24"
+        className="mx-auto h-8 w-8 text-rouge"
+        fill="currentColor"
+        aria-hidden
+        initial={{ scale: 0.6 }}
+        animate={{ scale: [0.6, 1.25, 1, 1.12, 1] }}
+        transition={{ duration: 0.9, delay: 0.25 }}
+      >
+        <path d="M12 21s-7.5-4.6-9.5-9.3C1 8 3.4 4.5 7 4.5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.6 0 6 3.5 4.5 7.2C19.5 16.4 12 21 12 21z" />
+      </motion.svg>
+      <p className="mt-2 font-display text-2xl leading-none">Merci, du fond du cœur</p>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/brand/fitiavana-1.png" alt="Fitiavana Kely, un peu d'amour" className="mx-auto mt-3 aspect-[2.4] w-52 object-cover mix-blend-multiply" />
+      <p className="text-xs font-semibold uppercase tracking-wide text-rouge">Fitiavana Kely : un peu d&apos;amour</p>
+      <div className="mt-3 grid gap-2.5 text-left text-[0.95rem] leading-relaxed text-nuit/80">
+        <p>
+          Ce t-shirt, c&apos;est plus qu&apos;un vêtement. 100 % des bénéfices partent à CLA Book, marque basée à Madagascar. Avec
+          cet argent, CLA Book organise des maraudes : des tournées dans les rues pour apporter des repas aux enfants dans le besoin.
+        </p>
+        <p>
+          Ton geste devient un repas partagé. Et pour un enfant qui en manque peut-être, la preuve que quelqu&apos;un, quelque part,
+          pense à lui.
+        </p>
+        <p className="font-semibold text-nuit">
+          C&apos;est ça, la fête comme on l&apos;entend : on prend soin les uns des autres, même de loin. Porte-le fièrement, il raconte
+          cette histoire.
+        </p>
+      </div>
+    </motion.div>
   );
 }

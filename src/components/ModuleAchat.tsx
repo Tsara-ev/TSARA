@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Tee3D, type TeeCommande } from "./Tee3D";
+import { Coeurs } from "./Coeurs";
 import { Etoile } from "./Etoile";
 import { usePanier } from "@/lib/panier";
 import { PRICE_EUR, SIZES, EDITION, type Size } from "@/lib/product";
@@ -15,6 +16,7 @@ export function ModuleAchat() {
   const [erreur, setErreur] = useState("");
   const tee = useRef<TeeCommande | null>(null);
   const [vol, setVol] = useState<Vol | null>(null);
+  const [gerbe, setGerbe] = useState<{ rect: DOMRect; id: number } | null>(null);
 
   const ajouterAuPanier = () => {
     if (!taille) {
@@ -40,8 +42,12 @@ export function ModuleAchat() {
   const atterrir = (v: Vol) => {
     ajouter(v.taille);
     setVol(null);
+    // Le panier répond par une gerbe de cœurs : merci.
+    const id = Date.now();
+    setGerbe({ rect: v.cible, id });
+    setTimeout(() => setGerbe((g) => (g?.id === id ? null : g)), 2000);
     setTimeout(() => tee.current?.poser(), 350);
-    setTimeout(ouvrir, 900);
+    setTimeout(ouvrir, 1300);
   };
 
   return (
@@ -50,6 +56,7 @@ export function ModuleAchat() {
         <div className="relative">
           <Tee3D commande={tee} />
           {vol && createPortal(<Envol vol={vol} onFini={() => atterrir(vol)} />, document.body)}
+          {gerbe && createPortal(<Coeurs key={gerbe.id} origine={gerbe.rect} />, document.body)}
         </div>
 
         <div>
