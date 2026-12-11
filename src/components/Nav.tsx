@@ -1,10 +1,18 @@
 "use client";
 import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
+import { useEffect, useRef } from "react";
+import { motion, AnimatePresence, animate, useReducedMotion } from "motion/react";
 import { usePanier } from "@/lib/panier";
 
 export function Nav() {
   const { nombre, ouvrir, pulsation } = usePanier();
+  const sac = useRef<HTMLButtonElement>(null);
+  const reduit = useReducedMotion();
+  // Le panier encaisse le t-shirt qui arrive : il se tasse, puis rebondit.
+  useEffect(() => {
+    if (!pulsation || reduit || !sac.current) return;
+    animate(sac.current, { scale: [1, 0.86, 1.12, 1], rotate: [0, -6, 4, 0] }, { duration: 0.5, ease: "easeOut" });
+  }, [pulsation, reduit]);
   return (
     <header className="fixed inset-x-0 top-0 z-40 max-md:bg-nuit/80 max-md:backdrop-blur-md">
       <nav aria-label="Principal" className="mx-auto flex h-16 max-w-[1440px] items-center justify-between px-4 md:px-8">
@@ -17,9 +25,11 @@ export function Nav() {
           <Link href="/charte" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">Charte</Link>
           <Link href="/#t-shirt" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 sm:block">Le t-shirt</Link>
           <button
+            ref={sac}
+            data-cible-panier
             type="button"
             onClick={ouvrir}
-            className="relative flex min-h-11 items-center gap-2 rounded-full bg-papier px-4 text-nuit transition-transform duration-150 ease-out active:scale-[0.97]"
+            className="relative flex min-h-11 items-center gap-2 rounded-full bg-papier px-4 text-nuit active:scale-[0.97]"
             aria-label={`Ouvrir le panier, ${nombre} article${nombre > 1 ? "s" : ""}`}
           >
             <Sac />

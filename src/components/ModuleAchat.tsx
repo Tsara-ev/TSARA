@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
 import { useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { Tee3D } from "./Tee3D";
+import { Tee3D, type TeeCommande } from "./Tee3D";
 import { Etoile } from "./Etoile";
 import { usePanier } from "@/lib/panier";
 import { PRICE_EUR, SIZES, EDITION, type Size } from "@/lib/product";
@@ -12,8 +13,8 @@ export function ModuleAchat() {
   const { ajouter, ouvrir, stock: stockVivant } = usePanier();
   const [taille, setTaille] = useState<Size | null>(null);
   const [erreur, setErreur] = useState("");
-  const [tampon, setTampon] = useState(0);
-  const minuteur = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const tee = useRef<TeeCommande | null>(null);
+  const [vol, setVol] = useState<Vol | null>(null);
 
   const ajouterAuPanier = () => {
     if (!taille) {
@@ -24,35 +25,31 @@ export function ModuleAchat() {
       setErreur(`Le ${taille} est épuisé. Choisis une autre taille.`);
       return;
     }
-    ajouter(taille);
-    setTampon((n) => n + 1);
-    clearTimeout(minuteur.current);
-    // Le tampon s'imprime, puis le panier s'ouvre : le geste a une trace avant la suite.
-    minuteur.current = setTimeout(ouvrir, reduit ? 0 : 650);
+    if (vol) return; // un t-shirt est déjà en l'air
+    const depart = reduit ? null : tee.current?.envoler();
+    const cible = document.querySelector("[data-cible-panier]")?.getBoundingClientRect();
+    if (!depart || !cible) {
+      ajouter(taille);
+      ouvrir();
+      return;
+    }
+    // Le t-shirt quitte le mannequin et file dans le panier ; il compte à l'arrivée.
+    setVol({ ...depart, cible, taille, id: Date.now() });
+  };
+
+  const atterrir = (v: Vol) => {
+    ajouter(v.taille);
+    setVol(null);
+    setTimeout(() => tee.current?.poser(), 350);
+    setTimeout(ouvrir, 900);
   };
 
   return (
     <section id="t-shirt" className="relative scroll-mt-16 bg-nuit px-4 py-20 md:px-10 md:py-28" aria-labelledby="achat-titre">
       <div className="mx-auto grid max-w-[1240px] items-center gap-10 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
         <div className="relative">
-          <Tee3D />
-          <AnimatePresence>
-            {tampon > 0 && (
-              <motion.div
-                key={tampon}
-                className="pointer-events-none absolute left-1/2 top-[38%] -translate-x-1/2 rounded-2xl border-[6px] border-rouge px-6 py-3 text-center font-display text-4xl leading-none bg-papier/85 text-rouge md:text-5xl"
-                initial={{ scale: reduit ? 1 : 1.6, rotate: -14, opacity: 0 }}
-                animate={{ scale: 1, rotate: -8, opacity: 1 }}
-                exit={{ opacity: 0, transition: { duration: 0.4, delay: 0.5 } }}
-                transition={{ type: "spring", stiffness: 600, damping: 26 }}
-                onAnimationComplete={() => setTimeout(() => setTampon(0), 300)}
-              >
-                Dans le
-                <br />
-                panier
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <Tee3D commande={tee} />
+          {vol && createPortal(<Envol vol={vol} onFini={() => atterrir(vol)} />, document.body)}
         </div>
 
         <div>
@@ -97,6 +94,7 @@ export function ModuleAchat() {
                       onChange={() => {
                         setTaille(s);
                         setErreur("");
+                        tee.current?.sauter();
                       }}
                       className="peer sr-only"
                     />
@@ -151,6 +149,37 @@ export function ModuleAchat() {
         </div>
       </div>
     </section>
+  );
+}
+
+type Vol = { src: string; rect: DOMRect; cible: DOMRect; taille: Size; id: number };
+
+// Le t-shirt photographié sur le mannequin décrit un arc jusqu'au bouton Panier :
+// il monte, tourne sur lui-même, rapetisse et plonge dedans.
+function Envol({ vol, onFini }: { vol: Vol; onFini: () => void }) {
+  const { rect, cible } = vol;
+  const dx = cible.left + cible.width / 2 - (rect.left + rect.width / 2);
+  const dy = cible.top + cible.height / 2 - (rect.top + rect.height / 2);
+  const echelle = Math.max(28 / rect.width, 0.04);
+  return (
+    <motion.img
+      key={vol.id}
+      src={vol.src}
+      alt=""
+      aria-hidden
+      className="pointer-events-none fixed z-[60] select-none drop-shadow-[0_18px_30px_rgba(0,0,0,0.55)]"
+      style={{ left: rect.left, top: rect.top, width: rect.width, height: rect.height, transformOrigin: "50% 50%" }}
+      initial={{ x: 0, y: 0, scale: 1, rotate: 0 }}
+      animate={{
+        x: [0, dx * 0.25, dx * 0.8, dx],
+        y: [0, -Math.min(140, rect.top + 40), dy - 40, dy],
+        scale: [1, 0.78, 0.22, echelle],
+        rotate: [0, -10, 14, 0],
+        opacity: [1, 1, 1, 0.2],
+      }}
+      transition={{ duration: 1.05, times: [0, 0.3, 0.82, 1], ease: [0.45, 0, 0.2, 1] }}
+      onAnimationComplete={onFini}
+    />
   );
 }
 

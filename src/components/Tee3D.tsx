@@ -1,5 +1,6 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import type { Cote, TeeScene } from "./tee/scene";
 import { animate, motion, useMotionValue, useTransform, useReducedMotion } from "motion/react";
 
 // Silhouette de t-shirt dessinée, sur laquelle on pose les vrais tirages TSARA X CLA.
@@ -36,7 +37,8 @@ function Face({ cote }: { cote: "devant" | "dos" }) {
   );
 }
 
-export function Tee3D() {
+// Repli sans WebGL : la silhouette dessinée qui pivote entre devant et dos.
+export function TeePlat() {
   const reduit = useReducedMotion();
   const rotY = useMotionValue(0);
   const rotX = useMotionValue(0);
@@ -108,6 +110,97 @@ export function Tee3D() {
             type="button"
             aria-pressed={cote === c}
             onClick={() => tourner(c)}
+            className="min-h-11 rounded-full border-2 border-papier/30 px-5 uppercase tracking-wide transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] aria-pressed:border-papier aria-pressed:bg-papier aria-pressed:text-nuit"
+          >
+            {c}
+          </button>
+        ))}
+        <span className="ml-2 font-sans text-sm text-papier/60">ou fais-le tourner au doigt</span>
+      </div>
+    </div>
+  );
+}
+
+// Le t-shirt en vraie 3D sur un buste de mannequin. three.js n'est chargé qu'à l'approche
+// de la section ; tant qu'il charge, ou si WebGL manque, on garde le t-shirt dessiné.
+// Ce que la page peut demander au t-shirt 3D (l'envol vers le panier, le petit saut).
+export type TeeCommande = {
+  envoler: () => { src: string; rect: DOMRect } | null;
+  poser: () => void;
+  sauter: () => void;
+};
+
+export function Tee3D({ commande }: { commande?: React.RefObject<TeeCommande | null> }) {
+  const reduit = useReducedMotion();
+  const boite = useRef<HTMLDivElement>(null);
+  const toile = useRef<HTMLCanvasElement>(null);
+  const scene = useRef<TeeScene | null>(null);
+  const [etat, setEtat] = useState<"attente" | "pret" | "repli">("attente");
+  const [cote, setCote] = useState<Cote>("devant");
+
+  useEffect(() => {
+    const el = boite.current;
+    if (!el) return;
+    let annule = false;
+    let lance = false;
+    const obs = new IntersectionObserver(
+      ([e]) => {
+        scene.current?.actif(e.isIntersecting);
+        if (!e.isIntersecting || lance) return;
+        lance = true;
+        import("./tee/scene")
+          .then((m) => m.creerScene(toile.current!, { onCote: setCote, reduit: !!reduit }))
+          .then((s) => {
+            if (annule) return s.detruire();
+            scene.current = s;
+            s.actif(true);
+            if (commande)
+              commande.current = {
+                envoler: () => ({ src: s.envoler(), rect: toile.current!.getBoundingClientRect() }),
+                poser: s.poser,
+                sauter: s.sauter,
+              };
+            setEtat("pret");
+          })
+          .catch(() => !annule && setEtat("repli"));
+      },
+      { rootMargin: "400px 0px" },
+    );
+    obs.observe(el);
+    return () => {
+      annule = true;
+      obs.disconnect();
+      scene.current?.detruire();
+      scene.current = null;
+      if (commande) commande.current = null;
+    };
+  }, [reduit, commande]);
+
+  if (etat === "repli") return <TeePlat />;
+
+  return (
+    <div className="flex flex-col items-center gap-5">
+      <div ref={boite} className="relative aspect-[400/500] w-full max-w-[460px]">
+        <div
+          className={`pointer-events-none absolute inset-[10%] transition-opacity duration-500 ${etat === "pret" ? "opacity-0" : "opacity-60"}`}
+          aria-hidden
+        >
+          <Face cote="devant" />
+        </div>
+        <canvas
+          ref={toile}
+          role="img"
+          aria-label={`Le t-shirt TSARA X CLA en 3D sur un buste de mannequin, vu ${cote === "devant" ? "de face" : "de dos"}. Fais-le tourner au doigt.`}
+          className={`absolute inset-0 h-full w-full cursor-grab touch-pan-y select-none transition-opacity duration-700 active:cursor-grabbing ${etat === "pret" ? "opacity-100" : "opacity-0"}`}
+        />
+      </div>
+      <div className="flex items-center gap-2 font-affiche text-lg" role="group" aria-label="Voir le t-shirt">
+        {(["devant", "dos"] as const).map((c) => (
+          <button
+            key={c}
+            type="button"
+            aria-pressed={cote === c}
+            onClick={() => scene.current?.tourner(c)}
             className="min-h-11 rounded-full border-2 border-papier/30 px-5 uppercase tracking-wide transition-[background-color,color,transform] duration-150 ease-out active:scale-[0.97] aria-pressed:border-papier aria-pressed:bg-papier aria-pressed:text-nuit"
           >
             {c}
