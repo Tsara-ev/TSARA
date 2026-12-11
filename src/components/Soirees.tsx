@@ -6,10 +6,11 @@ import { VideoSoiree } from "./VideoSoiree";
 
 const PHOTOS = [15, 29, 16, 33, 10, 28, 20, 59, 14, 31, 3, 34, 7, 39, 12, 23, 18, 21].map((n) => `/photos/soiree-2026-10-09-${String(n).padStart(2, "0")}.jpg`);
 
-const PASSEES: { date: string; titre: string; src: string; video?: string; alt: string }[] = [
-  { date: "22 août 2026", titre: "TSARA au Morex", src: "/photos/soiree-2026-08-22-plein-air.jpg", video: "/videos/soiree-2026-08-22-plein-air.mp4", alt: "Une grande foule danse en plein air sous des guirlandes lumineuses" },
+// credit : qui a filmé et monté la vidéo (pseudo Instagram, sans @).
+const PASSEES: { date: string; titre: string; src: string; video?: string; credit?: string; alt: string }[] = [
+  { date: "22 août 2026", titre: "TSARA au Morex", src: "/photos/soiree-2026-08-22-plein-air.jpg", video: "/videos/soiree-2026-08-22-plein-air.mp4", credit: "rbcvision_", alt: "Une grande foule danse en plein air sous des guirlandes lumineuses" },
   { date: "22 août 2026", titre: "L'after : TSARA au Sketch", src: "/photos/soiree-2026-08-22-after.jpg", video: "/videos/soiree-2026-08-22-after.mp4", alt: "Aux platines, devant la banderole noire TSARA" },
-  { date: "9 octobre 2026", titre: "TSARA au Brewklyn", src: "/photos/soiree-2026-10-09-10.jpg", video: "/videos/soiree-2026-10-09-recap.mp4", alt: "Récap vidéo de la soirée : la foule danse sous les lumières rouges" },
+  { date: "9 octobre 2026", titre: "TSARA au Brewklyn", src: "/photos/soiree-2026-10-09-10.jpg", video: "/videos/soiree-2026-10-09-recap.mp4", credit: "volcavisuel", alt: "Récap vidéo de la soirée : la foule danse sous les lumières rouges" },
 ];
 
 export function Soirees() {
@@ -27,7 +28,7 @@ export function Soirees() {
           <p className="mt-1 font-display text-4xl leading-none">31 décembre 2026</p>
           <p className="mt-2 font-affiche text-3xl uppercase leading-none text-rouge">TSARA &amp; Friends</p>
           <p className="mt-2 font-semibold text-papier">Au Grand Bain, Rennes · de 22h à 6h</p>
-          <p className="mt-3 text-papier/75">Une édition spéciale : Offleed, Ras P et Ced Emperor partagent les platines avec deux amis proches, Soas et Heatfool.</p>
+          <p className="mt-3 text-papier/75">Une édition spéciale : le crew partage les platines avec deux amis proches, Soas et Heatfool.</p>
           <a
             href="https://shotgun.live/events/tsara-friends"
             target="_blank"
@@ -60,6 +61,14 @@ export function Soirees() {
               </figure>
               <p className="font-display text-2xl leading-none">{s.titre}</p>
               <p className="-mt-1 font-semibold text-rouge">{s.date}</p>
+              {s.credit && (
+                <p className="-mt-2 text-sm text-nuit/60">
+                  Vidéo :{" "}
+                  <a href={`https://www.instagram.com/${s.credit}/`} target="_blank" rel="noopener" className="font-semibold underline hover:text-rouge">
+                    @{s.credit}
+                  </a>
+                </p>
+              )}
             </li>
           ))}
         </ol>

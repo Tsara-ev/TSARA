@@ -34,7 +34,7 @@ export function Manifeste() {
               les gens.
             </p>
             <p className="max-w-[52ch] text-lg text-papier/80">
-              TSARA, c&apos;est un groupe : trois DJs, Offleed, Ras P et Ced Emperor, et une équipe de com, avec un photographe et une personne chargée de la direction artistique. On
+              TSARA, c&apos;est un crew : nos DJs aux platines, et notre propre équipe de com, avec notre directrice artistique et notre photographe. On
               organise nos soirées de A à Z, la musique, les images, l&apos;ambiance. Et toi, on t&apos;accueille comme en famille.
             </p>
             <p className="max-w-[24ch] font-affiche text-[clamp(1.5rem,2.6vw,2.2rem)] uppercase leading-tight text-papier">
