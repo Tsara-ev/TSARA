@@ -24,7 +24,7 @@ type Panier = {
 };
 
 const Ctx = createContext<Panier | null>(null);
-export const CLE_PANIER = "tsara-panier-v1";
+const CLE_PANIER = "tsara-panier-v1";
 const CLE = CLE_PANIER;
 
 // Dernier stock connu, partagé avec les fonctions de quantité.

@@ -1,24 +1,19 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { motion } from "motion/react";
-import { usePanier, CLE_PANIER } from "@/lib/panier";
+import { usePanier } from "@/lib/panier";
 import { Etoile } from "@/components/Etoile";
 import type { Livraison } from "@/lib/product";
 
-export function Merci({ apercu }: { apercu: boolean }) {
-  const { vider } = usePanier();
-  const [livraison, setLivraison] = useState<Livraison>("retrait");
-  /* eslint-disable react-hooks/set-state-in-effect */
+// livraisonStripe : le choix enregistré dans la session Stripe payée (source sûre).
+// Sans session (aperçu), on reprend le choix du panier, restauré par le PanierProvider.
+export function Merci({ apercu, livraisonStripe }: { apercu: boolean; livraisonStripe: Livraison | null }) {
+  const { vider, livraison: livraisonPanier } = usePanier();
+  const livraison = livraisonStripe ?? livraisonPanier;
   useEffect(() => {
-    // Après un retour de Stripe la page est rechargée : on lit le mode de retrait choisi, puis on vide la sauvegarde.
-    try {
-      if (JSON.parse(localStorage.getItem(CLE_PANIER) ?? "{}").livraison === "rennes") setLivraison("rennes");
-      localStorage.removeItem(CLE_PANIER);
-    } catch {}
     vider();
   }, [vider]);
-  /* eslint-enable react-hooks/set-state-in-effect */
 
   return (
     <main className="relative grid min-h-dvh place-items-center overflow-hidden bg-jaune px-6 text-center text-nuit">
