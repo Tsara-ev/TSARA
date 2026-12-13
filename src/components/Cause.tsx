@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { Etoile } from "./Etoile";
+import { CauseEtapes } from "./CauseEtapes";
+import { MemeGeste } from "./MemeGeste";
 
 const ETAPES = [
   {
@@ -39,23 +40,8 @@ export function Cause() {
           Voir le film de la campagne
           <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
-        <ol className="mt-14 grid gap-10 md:grid-cols-3 md:gap-6">
-          {ETAPES.map((e, i) => (
-            <li key={e.titre} className="relative flex gap-4 md:flex-col">
-              <span className="flex items-center gap-3 md:w-full" aria-hidden>
-                <Etoile className="h-10 w-10 shrink-0 text-nuit" />
-                {i < ETAPES.length - 1 && <span className="hidden h-[3px] flex-1 bg-nuit md:block" />}
-              </span>
-              <span>
-                <span className="block font-affiche text-[clamp(1.6rem,2.6vw,2.4rem)] uppercase leading-none">{e.titre}</span>
-                <span className="mt-2 block max-w-[34ch] text-lg text-papier/90">{e.texte}</span>
-              </span>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-16 max-w-[30ch] font-affiche text-[clamp(1.8rem,3.6vw,3rem)] uppercase leading-[1.2]">
-          Ici, tu portes un t-shirt. Là-bas, des enfants reçoivent un repas. C&apos;est le même geste.
-        </p>
+        <CauseEtapes etapes={ETAPES} />
+        <MemeGeste />
       </div>
       <div className="flex flex-col items-center gap-6 bg-papier px-4 py-10 text-nuit md:flex-row md:justify-center md:gap-12">
         <a href="https://clabook.com" target="_blank" rel="noopener" aria-label="CLA Book, le site de la marque" className="transition-transform duration-200 ease-out hover:-rotate-3 hover:scale-105">
