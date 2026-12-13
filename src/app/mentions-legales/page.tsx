@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage, SITE } from "@/lib/site";
-import { AC, Bloc, PageLegale } from "@/components/PageLegale";
+import { Bloc, PageLegale } from "@/components/PageLegale";
 
 export const metadata: Metadata = metaPage({
   titre: "Mentions légales",

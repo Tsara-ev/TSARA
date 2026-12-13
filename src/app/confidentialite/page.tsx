@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage, SITE } from "@/lib/site";
-import { AC, Bloc, PageLegale } from "@/components/PageLegale";
+import { Bloc, PageLegale } from "@/components/PageLegale";
 
 export const metadata: Metadata = metaPage({
   titre: "Confidentialité",
@@ -40,8 +40,8 @@ export default function Confidentialite() {
           <li>Resend (États-Unis) : envoi des e-mails et liste des inscrits, données hébergées en Irlande.</li>
         </ul>
         <p>
-          Certains de ces prestataires sont situés aux États-Unis. Les transferts de données hors de l&apos;Union européenne sont encadrés par{" "}
-          <AC>garanties à vérifier : Data Privacy Framework UE-États-Unis ou clauses contractuelles types de chaque prestataire</AC>.
+          Certains de ces prestataires sont situés aux États-Unis. Les transferts de données hors de l&apos;Union européenne sont encadrés par les garanties prévues dans leurs contrats
+          (clauses contractuelles types de la Commission européenne ou Data Privacy Framework UE-États-Unis).
         </p>
       </Bloc>
       <Bloc titre="Cookies et stockage local">

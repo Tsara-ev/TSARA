@@ -1,17 +1,12 @@
-# Pages légales : ce qui manque avant publication
+# Pages légales : ce qui reste à faire
 
-Les textes sont des brouillons. **Ils doivent être relus par un professionnel du droit avant publication.**
-Chaque manque est marqué `[À COMPLÉTER : …]` (surligné en jaune) sur le site.
+Les textes doivent être relus par un professionnel du droit.
 
-| Où | Ce qui manque |
+| Où | À faire |
 |---|---|
-| `/mentions-legales`, `/cgv` | Numéro SIREN : « XXX XXX XXX » provisoire, à remplacer |
-| `/cgv` (rétractation) | Modalités de retour du t-shirt : lieu, délai, état attendu, frais éventuels |
-| `/cgv` (litiges) | Médiateur de la consommation : obligatoire pour vendre à des particuliers (adhésion à un médiateur agréé, son nom et ses coordonnées) |
-| `/confidentialite` | Garanties des transferts hors UE (Vercel, Resend aux États-Unis) : vérifier dans leurs DPA (Data Privacy Framework ou clauses contractuelles types) |
+| `/mentions-legales`, `/cgv` | Remplacer le SIREN provisoire « XXX XXX XXX » |
+| `/cgv` (litiges) | Adhérer à un médiateur de la consommation agréé (obligatoire), puis indiquer son nom et ses coordonnées |
+| `/cgv` (retours) | Valider la phrase en ligne : retour à Rennes, sans frais, t-shirt non porté |
+| `/confidentialite` | Vérifier dans les DPA de Vercel et Resend la garantie exacte (clauses types ou Data Privacy Framework) |
 
-À vérifier aussi :
-- l'adresse de l'hébergeur Vercel Inc. (440 N Barranca Ave #4133, Covina, CA 91723, États-Unis), reprise de son site ;
-- l'entité Stripe (Stripe Payments Europe, Irlande) et la région Resend (Irlande).
-
-Après le 31 décembre 2026 : mettre à jour la section « Retrait » des CGV et retirer la soirée TSARA & Friends du JSON-LD (`src/components/DonneesStructurees.tsx`).
+Après le 31 décembre 2026 : mettre à jour la section « Retrait » des CGV et retirer la soirée du JSON-LD (`src/components/DonneesStructurees.tsx`).

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { metaPage, SITE } from "@/lib/site";
-import { AC, Bloc, PageLegale } from "@/components/PageLegale";
+import { Bloc, PageLegale } from "@/components/PageLegale";
 import { PRICE_EUR } from "@/lib/product";
 
 export const metadata: Metadata = metaPage({
@@ -49,7 +49,7 @@ export default function Cgv() {
           e-mail à {mail} en indiquant ta commande.
         </p>
         <p>
-          Retour du t-shirt : <AC>modalités de retour (lieu, délai, état attendu, frais éventuels)</AC>. On te rembourse avec le même moyen de
+          Retour du t-shirt : écris-nous, et on se retrouve à Rennes pour le récupérer, sans frais pour toi. Le t-shirt doit être rendu non porté, dans son état d&apos;origine. On te rembourse avec le même moyen de
           paiement, au plus tard 14 jours après ta demande ; on peut attendre d&apos;avoir récupéré le t-shirt pour rembourser.
         </p>
       </Bloc>
@@ -62,7 +62,7 @@ export default function Cgv() {
       <Bloc titre="Litiges et droit applicable">
         <p>
           Ces conditions sont soumises au droit français. En cas de désaccord, écris-nous d&apos;abord : on cherchera une solution ensemble. Tu peux
-          aussi recourir gratuitement à un médiateur de la consommation : <AC>nom et coordonnées du médiateur de la consommation</AC>.
+          aussi recourir gratuitement à un médiateur de la consommation (désignation en cours ; ses coordonnées seront indiquées ici).
         </p>
       </Bloc>
     </PageLegale>
