@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { PRICE_EUR } from "@/lib/product";
 
-// Sur téléphone, la barre d'achat n'apparaît qu'à l'approche du t-shirt : le site parle d'abord de TSARA.
+// Sur téléphone, la barre d'achat suit dès qu'on quitte l'affiche (sauf sur la section t-shirt elle-même).
 export function BarreAchatMobile() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
@@ -13,7 +13,7 @@ export function BarreAchatMobile() {
       achatVisible = e.isIntersecting;
       maj();
     });
-    const maj = () => setVisible(!!achat && window.scrollY > achat.offsetTop - window.innerHeight * 1.5 && !achatVisible);
+    const maj = () => setVisible(!!achat && window.scrollY > window.innerHeight * 0.5 && !achatVisible);
     if (achat) io.observe(achat);
     window.addEventListener("scroll", maj, { passive: true });
     return () => {

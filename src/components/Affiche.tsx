@@ -44,12 +44,13 @@ export function Affiche() {
           {/* Sticker d'affiche : l'offre du moment, cliquable */}
           <a
             href="#t-shirt"
-            className="group absolute right-[5%] bottom-[8%] grid aspect-[1.35] w-[clamp(11rem,22vw,17rem)] -rotate-8 place-items-center rounded-[50%] border-[3px] border-nuit bg-etoile text-center text-nuit shadow-[0_14px_30px_-12px_rgb(0_0_0/0.7)] transition-transform duration-200 ease-out hover:-rotate-4 hover:scale-[1.03] active:scale-[0.97]"
+            className="group absolute right-[5%] bottom-[8%] grid aspect-[1.35] w-[clamp(12.5rem,24vw,19rem)] -rotate-8 place-items-center rounded-[50%] border-[3px] border-nuit bg-etoile text-center text-nuit shadow-[0_14px_30px_-12px_rgb(0_0_0/0.7)] transition-transform duration-200 ease-out hover:-rotate-4 hover:scale-[1.03] active:scale-[0.97]"
           >
             <span className="px-4">
               <span className="block font-affiche text-[clamp(1.3rem,2.3vw,2rem)] uppercase leading-none">Nouveau !</span>
               <span className="mt-1 block text-sm font-bold leading-tight">Le t-shirt TSARA X CLA</span>
               <span className="mt-1 block font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-none text-rouge">30 €</span>
+              <span className="mt-1.5 block text-xs font-bold uppercase leading-tight">40 pièces · 100 % pour CLA Book</span>
             </span>
           </a>
         </div>

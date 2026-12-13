@@ -13,12 +13,13 @@ export default function Accueil() {
     <>
       <main>
         <Affiche />
+        {/* Jusqu'au 31 déc. 2026, le t-shirt TSARA X CLA passe juste après l'affiche. Ensuite, remettre TSARA d'abord. */}
+        <ModuleAchat />
+        <Cause />
         <Manifeste />
         <Charte />
         <Soirees />
         <Sons />
-        <ModuleAchat />
-        <Cause />
       </main>
       <PiedDePage />
       <BarreAchatMobile />
