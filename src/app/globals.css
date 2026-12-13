@@ -91,3 +91,9 @@ html.lenis, html.lenis body { height: auto; }
   .defile { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+
+/* Pages légales : liens lisibles */
+.legal a { text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+.legal a:hover { color: var(--rouge); }
+.legal ul { list-style: disc; padding-left: 1.4rem; }
+.legal ul > li + li { margin-top: 0.4rem; }

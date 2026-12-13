@@ -172,6 +172,10 @@ export function TiroirPanier() {
                 >
                   {chargement ? "Ouverture du paiement…" : "Passer au paiement"}
                 </motion.button>
+                <p className="mt-2 text-xs text-nuit/60">
+                  En payant, tu acceptes nos <a href="/cgv" className="underline">conditions de vente</a>. Tes données :{" "}
+                  <a href="/confidentialite" className="underline">confidentialité</a>.
+                </p>
                 <p role="alert" className="mt-2 min-h-5 text-sm font-semibold text-rouge-sombre">{erreur}</p>
               </div>
             )}

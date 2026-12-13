@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { metaPage } from "@/lib/site";
 import { BandeauCharte, Signature } from "@/components/Charte";
 import { PiedDePage } from "@/components/PiedDePage";
 
-export const metadata: Metadata = {
-  title: "Notre charte · TSARA",
-  description:
-    "Chez TSARA, le respect de chacun ne se négocie pas. Racisme, homophobie, transphobie, violences sexistes et sexuelles : ça dégage.",
-};
+export const metadata: Metadata = metaPage({
+  titre: "Notre charte",
+  description: "Chez TSARA, le respect de chacun ne se négocie pas. Racisme, homophobie, transphobie, violences sexistes et sexuelles : pas de place dans nos soirées.",
+  chemin: "/charte",
+});
 
 // Texte du carrousel « Consentement » publié par TSARA (octobre 2026), coquilles corrigées, sens inchangé.
 export default function PageCharte() {

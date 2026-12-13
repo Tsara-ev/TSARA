@@ -1,5 +1,6 @@
 import { Etoile } from "./Etoile";
 import { HYMNE, lecteurSpotify } from "@/lib/sons";
+import { LecteurAuClic } from "./LecteurAuClic";
 
 // Notre hymne : « Sarah », le morceau de nos soirées, en lecteur Spotify.
 export function Sons() {
@@ -21,17 +22,7 @@ export function Sons() {
           </p>
           <p className="mt-4 font-affiche text-3xl uppercase text-nuit">Sarah, viens danser.</p>
         </div>
-        <div className="overflow-hidden rounded-xl bg-nuit shadow-[0_18px_40px_-18px_rgb(0_0_0/0.75)]">
-          <iframe
-            src={lecteur}
-            title="« Sarah » de Kedjevara, notre hymne, sur Spotify"
-            width="100%"
-            height="352"
-            loading="lazy"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            className="block border-0"
-          />
-        </div>
+        <LecteurAuClic src={lecteur} />
       </div>
     </section>
   );

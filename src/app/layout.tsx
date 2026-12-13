@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { SITE, indexable, metaPage } from "@/lib/site";
 import localFont from "next/font/local";
 import { Anton, Archivo } from "next/font/google";
 import "./globals.css";
@@ -16,10 +17,16 @@ const anton = Anton({ weight: "400", subsets: ["latin"], variable: "--font-anton
 const archivo = Archivo({ subsets: ["latin"], variable: "--font-archivo" });
 
 export const metadata: Metadata = {
-  title: "TSARA · La fête comme on l'entend",
-  description:
-    "TSARA, ce sont des soirées à Rennes où l'on danse comme en famille, sans discrimination, en prenant soin les uns des autres. Prochaines dates, photos, charte et le t-shirt solidaire TSARA X CLA.",
+  metadataBase: new URL(SITE.url),
+  applicationName: SITE.nom,
+  ...metaPage({
+    description: "Des soirées afro, shatta, bouyon, dancehall, salegy, zouk et konpa à Rennes, où l'on danse comme en famille. Prochaine date : le 31 décembre.",
+    chemin: "/",
+  }),
+  ...(indexable ? {} : { robots: { index: false, follow: false } }),
 };
+
+export const viewport: Viewport = { themeColor: "#0b0b0b" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

@@ -1,8 +1,11 @@
+import type { Metadata } from "next";
 import { Suspense } from "react";
 import { connection } from "next/server";
 import { Merci } from "./Merci";
 import { getStripe } from "@/lib/stripe";
 import { RETRAITS, type Livraison } from "@/lib/product";
+
+export const metadata: Metadata = { title: { absolute: "Merci · TSARA" }, robots: { index: false, follow: false } };
 
 type Props = { searchParams: Promise<{ apercu?: string; session_id?: string }> };
 
