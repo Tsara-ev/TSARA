@@ -5,7 +5,7 @@ Chaque manque est marqué `[À COMPLÉTER : …]` (surligné en jaune) sur le si
 
 | Où | Ce qui manque |
 |---|---|
-| `/mentions-legales`, `/cgv` | Numéro SIREN de la micro-entreprise de Dylan Rakotoarivony |
+| `/mentions-legales`, `/cgv` | Numéro SIREN : « XXX XXX XXX » provisoire, à remplacer |
 | `/cgv` (rétractation) | Modalités de retour du t-shirt : lieu, délai, état attendu, frais éventuels |
 | `/cgv` (litiges) | Médiateur de la consommation : obligatoire pour vendre à des particuliers (adhésion à un médiateur agréé, son nom et ses coordonnées) |
 | `/confidentialite` | Garanties des transferts hors UE (Vercel, Resend aux États-Unis) : vérifier dans leurs DPA (Data Privacy Framework ou clauses contractuelles types) |

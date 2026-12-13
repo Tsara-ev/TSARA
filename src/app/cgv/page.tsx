@@ -16,7 +16,7 @@ export default function Cgv() {
       <Bloc titre="Le vendeur">
         <p>
           Dylan Rakotoarivony, entrepreneur individuel exerçant sous le nom TSARA EVENTS, 25 square Fernand Labori, 35700 Rennes. SIREN :{" "}
-          <AC>numéro SIREN</AC>. Contact : {mail}.
+          XXX XXX XXX. Contact : {mail}.
         </p>
         <p>
           Ces conditions s&apos;appliquent à la vente en ligne du t-shirt TSARA X CLA sur tsaraevents.com, à des particuliers. Les billets des

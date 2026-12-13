@@ -17,7 +17,7 @@ export default function MentionsLegales() {
         </p>
         <ul>
           <li>Adresse : 25 square Fernand Labori, 35700 Rennes, France</li>
-          <li>SIREN : <AC>numéro SIREN</AC></li>
+          <li>SIREN : XXX XXX XXX</li>
           <li>TVA non applicable, art. 293 B du CGI</li>
           <li>E-mail : <a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
         </ul>
