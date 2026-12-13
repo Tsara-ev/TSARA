@@ -77,7 +77,7 @@ export function ModuleAchat() {
             <Image src="/brand/cla-logo-blanc.png" alt="CLA Book" width={316} height={248} className="h-12 w-auto" />
           </a>
           <p className="mt-5 max-w-[46ch] text-lg text-papier/80">
-            Designé par TSARA pour « Un peu d&apos;amour », la collection 2027 de CLA Book, marque indépendante basée à Madagascar. Un t-shirt blanc, TSARA en grand et en rouge sur la poitrine, et au dos, juste sous le col, la calligraphie « Fitiavana Kely » : « un peu d&apos;amour » en malgache. Édition limitée à {EDITION} pièces. Et 100 % des bénéfices partent aux maraudes de CLA Book, qui vont porter des repas aux enfants dans le besoin.
+            Designé par TSARA pour « Un peu d&apos;amour », la collection 2027 de CLA Book, marque indépendante basée à Madagascar. Un t-shirt blanc : devant, TSARA en grand et en rouge, signé « Limited edition TSARA x CLA » ; au dos, une photo de foule en noir et blanc sous une rangée d&apos;étoiles rouges, et la calligraphie « Fitiavana Kely » : « un peu d&apos;amour » en malgache. Édition limitée à {EDITION} pièces. Et 100 % des bénéfices partent aux maraudes de CLA Book, qui vont porter des repas aux enfants dans le besoin.
           </p>
           {rennesOuvert && (
             <p className="mt-3 max-w-[46ch] text-lg font-semibold text-papier">
