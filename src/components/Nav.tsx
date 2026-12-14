@@ -25,8 +25,8 @@ export function Nav() {
             <span className="sm:hidden">T-shirt</span>
             <span className="hidden sm:inline">Le t-shirt</span>
           </Link>
-          <Link href="/#tsara" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">TSARA</Link>
           <Link href="/#soirees" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 sm:block">Soirées</Link>
+          <Link href="/#tsara" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">TSARA</Link>
           {HYMNE && <Link href="/#hymne" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">Hymne</Link>}
           <Link href="/charte" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">Charte</Link>
           <button

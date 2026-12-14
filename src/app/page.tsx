@@ -17,10 +17,11 @@ export default function Accueil() {
         <Affiche />
         {/* Jusqu'au 31 déc. 2026, le t-shirt TSARA X CLA passe juste après l'affiche. Ensuite, remettre TSARA d'abord. */}
         <ModuleAchat />
+        {/* Les gens viennent d'abord voir la prochaine soirée : les soirées juste après le t-shirt (14 déc. 2026). */}
+        <Soirees />
         <Cause />
         <Manifeste />
         <Charte />
-        <Soirees />
         <Sons />
       </main>
       <PiedDePage />
