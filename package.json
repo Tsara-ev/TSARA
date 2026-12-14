@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@stripe/stripe-js": "^10.5.0",
+    "@vercel/analytics": "^2.0.1",
     "lenis": "^1.3.30",
     "motion": "^15.0.2",
     "next": "16.5.1",

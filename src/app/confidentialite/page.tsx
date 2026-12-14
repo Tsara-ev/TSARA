@@ -35,7 +35,7 @@ export default function Confidentialite() {
       </Bloc>
       <Bloc titre="Sous-traitants et lieux d'hébergement">
         <ul>
-          <li>Vercel Inc. (États-Unis) : hébergement du site.</li>
+          <li>Vercel Inc. (États-Unis) : hébergement du site et mesure d&apos;audience.</li>
           <li>Stripe (Stripe Payments Europe, Irlande) : paiement en ligne.</li>
           <li>Resend (États-Unis) : envoi des e-mails et liste des inscrits, données hébergées en Irlande.</li>
         </ul>
@@ -46,7 +46,9 @@ export default function Confidentialite() {
       </Bloc>
       <Bloc titre="Cookies et stockage local">
         <p>
-          Le site n&apos;utilise aucun outil de mesure d&apos;audience ni de publicité. Ton panier est gardé dans le stockage local de ton navigateur,
+          Le site n&apos;utilise ni publicité ni cookie de suivi. Pour savoir combien de personnes passent et quelles pages sont lues,
+          on utilise Vercel Web Analytics : il ne dépose aucun cookie, ne garde pas ton adresse IP et ne permet pas de t&apos;identifier
+          (les visites sont comptées de façon anonyme et regroupées). Ton panier est gardé dans le stockage local de ton navigateur,
           seulement pour que tu ne le perdes pas : c&apos;est nécessaire au service et ça ne demande pas de consentement.
         </p>
         <p>

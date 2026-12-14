@@ -7,6 +7,7 @@ import { PanierProvider } from "@/lib/panier";
 import { Nav } from "@/components/Nav";
 import { TiroirPanier } from "@/components/TiroirPanier";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { Analytics } from "@vercel/analytics/next";
 
 const climate = localFont({
   src: "./fonts/ClimateCrisis-Variable.woff2",
@@ -38,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           {children}
           <TiroirPanier />
         </PanierProvider>
+        <Analytics />
       </body>
     </html>
   );
