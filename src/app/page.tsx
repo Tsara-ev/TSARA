@@ -19,9 +19,9 @@ export default async function Accueil() {
         <Affiche />
         {/* Jusqu'au 31 déc. 2026, le t-shirt TSARA X CLA passe juste après l'affiche. Ensuite, remettre TSARA d'abord. */}
         <ModuleAchat stockServeur={stockServeur} />
-        {/* Les gens viennent d'abord voir la prochaine soirée : les soirées juste après le t-shirt (14 déc. 2026). */}
-        <Soirees />
+        {/* « Où va ton argent » suit le t-shirt, puis les soirées avec le billet du 31 (16 déc. 2026). */}
         <Cause />
+        <Soirees />
         <Manifeste />
         <Charte />
         <Sons />
