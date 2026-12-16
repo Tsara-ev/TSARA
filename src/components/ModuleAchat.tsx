@@ -9,7 +9,7 @@ import { Coeurs } from "./Coeurs";
 import { Etoile } from "./Etoile";
 import { usePanier } from "@/lib/panier";
 import { PRICE_EUR, SIZES, EDITION, type Size } from "@/lib/product";
-import { useRetraitRennes } from "@/lib/useRetraitRennes";
+import { useAvantNoel } from "@/lib/useAvantNoel";
 
 export function ModuleAchat({ stockServeur }: { stockServeur: Record<Size, number> | null }) {
   const reduit = useReducedMotion();
@@ -18,7 +18,7 @@ export function ModuleAchat({ stockServeur }: { stockServeur: Record<Size, numbe
   const stockAffiche = stockCharge ? stockVivant : stockServeur;
   const restant = stockAffiche ? SIZES.reduce((a, s) => a + stockAffiche[s], 0) : null;
   const [rangee, animerRangee] = useAnimate<HTMLDivElement>();
-  const rennesOuvert = useRetraitRennes();
+  const avant = useAvantNoel();
   const [taille, setTaille] = useState<Size | null>(null);
   const [erreur, setErreur] = useState("");
   const tee = useRef<TeeCommande | null>(null);
@@ -89,7 +89,7 @@ export function ModuleAchat({ stockServeur }: { stockServeur: Record<Size, numbe
           <p className="mt-5 max-w-[46ch] text-lg text-papier/80 max-lg:order-1 max-lg:mt-8">
             Designé par TSARA pour « Un peu d&apos;amour », la collection 2027 de CLA Book, marque indépendante basée à Madagascar. Un t-shirt blanc : devant, TSARA en grand et en rouge, signé « Limited edition TSARA x CLA » ; au dos, une photo de foule en noir et blanc sous une rangée d&apos;étoiles rouges, et la calligraphie « Fitiavana Kely » : « un peu d&apos;amour » en malgache. Édition limitée à {EDITION} pièces. Et 100 % des bénéfices partent aux maraudes de CLA Book, qui vont porter des repas aux enfants dans le besoin.
           </p>
-          {rennesOuvert && (
+          {avant && (
             <p className="mt-3 max-w-[46ch] text-lg font-semibold text-papier max-lg:order-1">
               Une idée de cadeau qui fait du bien : à Rennes, tu peux le récupérer en main propre avant le 25 décembre.
             </p>
@@ -182,7 +182,7 @@ export function ModuleAchat({ stockServeur }: { stockServeur: Record<Size, numbe
           <ul className="mt-1 grid gap-2 text-sm text-papier/70 sm:grid-cols-3">
             <li className="flex items-center gap-2"><Cadenas /> Paiement sécurisé Stripe</li>
             <li className="flex items-center gap-2"><Coeur /> 100 % pour CLA Book</li>
-            <li className="flex items-center gap-2"><Colis /> {rennesOuvert ? "À Rennes avant Noël ou le 31 déc." : "Retrait le 31 déc. au Grand Bain"}</li>
+            <li className="flex items-center gap-2"><Colis /> {avant ? "À Rennes avant Noël ou le 31 déc." : "À Rennes en main propre ou au Grand Bain le 31"}</li>
           </ul>
         </div>
       </div>

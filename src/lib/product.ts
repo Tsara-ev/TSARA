@@ -10,9 +10,10 @@ export const EDITION = Object.values(INITIAL_STOCK).reduce((a, b) => a + b, 0); 
 export const MAX_QTY = 3;
 
 // Deux façons de récupérer le t-shirt (pas d'envoi postal pour l'instant).
-// « rennes » : en main propre à Rennes avant Noël, lieu fixé avec l'acheteur (décision du 11 déc. 2026).
-export const FIN_RETRAIT_RENNES = Date.parse("2026-12-25T00:00:00+01:00");
-export const retraitRennesOuvert = (now = Date.now()) => now < FIN_RETRAIT_RENNES;
+// « rennes » : en main propre à Rennes, lieu fixé avec l'acheteur (décision du 11 déc. 2026).
+// Jusqu'au 24 déc., on parle de « avant Noël » ; dès le 25 déc. 00:00 (Paris), la remise à Rennes continue sans date (décision du 16 déc. 2026).
+export const NOEL = Date.parse("2026-12-25T00:00:00+01:00");
+export const avantNoel = (now = Date.now()) => now < NOEL;
 
 export const RETRAITS = {
   rennes: {
@@ -29,3 +30,13 @@ export const RETRAITS = {
   },
 } as const;
 export type Livraison = keyof typeof RETRAITS;
+
+const RENNES_APRES_NOEL = {
+  titre: "À Rennes, en main propre",
+  detail: "On te contacte pour fixer le lieu ensemble.",
+  court: "Retrait en main propre à Rennes",
+  stripe: "Retrait en main propre à Rennes : on te contacte par e-mail ou par téléphone pour fixer le lieu ensemble. Pas d'envoi postal pour l'instant.",
+} as const;
+
+// Les textes du mode de retrait, selon la date (ou l'aperçu « après le 25 »).
+export const retrait = (l: Livraison, avant = avantNoel()) => (l === "rennes" && !avant ? RENNES_APRES_NOEL : RETRAITS[l]);

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { metaPage, SITE } from "@/lib/site";
 import { Bloc, PageLegale } from "@/components/PageLegale";
+import { RetraitRennesCgv } from "./RetraitRennesCgv";
 import { PRICE_EUR } from "@/lib/product";
 
 export const metadata: Metadata = metaPage({
@@ -38,7 +39,7 @@ export default function Cgv() {
       </Bloc>
       <Bloc titre="Retrait du t-shirt">
         <ul>
-          <li>En main propre à Rennes avant le 25 décembre 2026, à un lieu fixé ensemble par e-mail ou par téléphone ;</li>
+          <li><RetraitRennesCgv /></li>
           <li>ou le 31 décembre 2026, à la soirée TSARA &amp; Friends au Grand Bain (Rennes). Le billet de la soirée n&apos;est pas compris.</li>
         </ul>
         <p>Pas d&apos;envoi postal pour l&apos;instant. Si tu ne peux pas venir à la date prévue, ton t-shirt reste réservé : on convient ensemble d&apos;un autre moment pour te le remettre.</p>

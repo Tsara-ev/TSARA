@@ -1,7 +1,7 @@
 import { getStripe } from "@/lib/stripe";
 import { lireCommande, resumeTailles } from "@/lib/commande";
 import { envoyerMail, esc, gabarit, mailActif, MAIL_CREW } from "@/lib/mail";
-import { RETRAITS } from "@/lib/product";
+import { avantNoel, retrait } from "@/lib/product";
 
 // Stripe appelle cette route après un paiement. La signature prouve que l'appel vient bien de Stripe.
 export async function POST(request: Request) {
@@ -41,13 +41,13 @@ export async function POST(request: Request) {
               ${ligne("E-mail", c.email ? `<a href="mailto:${esc(c.email)}" style="color:#E8191F">${esc(c.email)}</a>` : "—")}
               ${ligne("Téléphone", c.tel ? `<a href="tel:${esc(c.tel)}" style="color:#E8191F">${esc(c.tel)}</a>` : "—")}
             </table>
-            ${c.livraison === "rennes" ? `<p style="margin:18px 0 0;padding:12px;background:#F4F1EA">À faire : contacter l'acheteur pour fixer le lieu de remise à Rennes, avant le 25 décembre. Réponds simplement à ce mail pour lui écrire.</p>` : ""}
+            ${c.livraison === "rennes" ? `<p style="margin:18px 0 0;padding:12px;background:#F4F1EA">À faire : contacter l'acheteur pour fixer le lieu de remise à Rennes${avantNoel() ? ", avant le 25 décembre" : ""}. Réponds simplement à ce mail pour lui écrire.</p>` : ""}
             <p style="margin:20px 0 0"><a href="${site}/commandes" style="display:inline-block;background:#E8191F;color:#fff;padding:12px 18px;text-decoration:none;font-weight:700">Voir toutes les commandes</a></p>`,
           ),
         });
         // À l'acheteur : la confirmation, et comment il récupère son t-shirt.
         if (c.email) {
-          const r = c.livraison ? RETRAITS[c.livraison] : null;
+          const r = c.livraison ? retrait(c.livraison) : null;
           await envoyerMail({
             to: c.email,
             replyTo: MAIL_CREW,

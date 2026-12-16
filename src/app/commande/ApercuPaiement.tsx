@@ -3,12 +3,14 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "motion/react";
 import { usePanier } from "@/lib/panier";
-import { PRICE_EUR, RETRAITS } from "@/lib/product";
+import { PRICE_EUR, retrait } from "@/lib/product";
+import { useAvantNoel } from "@/lib/useAvantNoel";
 
 // Aperçu fidèle du passage chez Stripe, tant que les clés ne sont pas branchées.
 export function ApercuPaiement() {
   const p = usePanier();
   const router = useRouter();
+  const avant = useAvantNoel();
 
   return (
     <main className="min-h-dvh bg-papier px-4 pt-24 pb-16 text-nuit md:px-10">
@@ -30,7 +32,7 @@ export function ApercuPaiement() {
                   </li>
                 ))}
                 <li className="flex items-center justify-between px-4 text-nuit/70">
-                  <span>{RETRAITS[p.livraison].court}</span>
+                  <span>{retrait(p.livraison, avant).court}</span>
                   <span>0 €</span>
                 </li>
                 <li className="flex items-baseline justify-between border-t-2 border-dashed border-nuit/30 px-4 pt-3">

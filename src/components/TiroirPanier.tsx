@@ -3,12 +3,12 @@ import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { usePanier, maxPour } from "@/lib/panier";
-import { PRICE_EUR, RETRAITS } from "@/lib/product";
-import { useRetraitRennes } from "@/lib/useRetraitRennes";
+import { PRICE_EUR, retrait } from "@/lib/product";
+import { useAvantNoel } from "@/lib/useAvantNoel";
 
 export function TiroirPanier() {
   const p = usePanier();
-  const rennesOuvert = useRetraitRennes();
+  const avant = useAvantNoel();
   const router = useRouter();
   const [chargement, setChargement] = useState(false);
   const [erreur, setErreur] = useState("");
@@ -136,8 +136,8 @@ export function TiroirPanier() {
                 <fieldset className="mt-6">
                   <legend className="mb-2 font-affiche text-lg uppercase tracking-wide">Récupération</legend>
                   <div className="grid gap-2">
-                    {(rennesOuvert ? (["rennes", "retrait"] as const) : (["retrait"] as const))
-                      .map((v) => [v, RETRAITS[v].titre, RETRAITS[v].detail, "0 €"] as const)
+                    {(["rennes", "retrait"] as const)
+                      .map((v) => [v, retrait(v, avant).titre, retrait(v, avant).detail, "0 €"] as const)
                       .map(([v, t, s, prix]) => (
                       <label key={v} className="flex min-h-14 cursor-pointer items-center gap-3 rounded-xl border-2 border-nuit/15 bg-white px-4 py-2 has-checked:border-nuit has-focus-visible:outline-3 has-focus-visible:outline-rouge">
                         <input type="radio" name="tiroir-livraison" value={v} checked={p.livraison === v} onChange={() => p.setLivraison(v)} className="sr-only" />

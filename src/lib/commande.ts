@@ -1,6 +1,6 @@
 import "server-only";
 import type Stripe from "stripe";
-import { RETRAITS, type Livraison } from "./product";
+import { RETRAITS, retrait, type Livraison } from "./product";
 
 // Une commande lisible, tirée d'une session Stripe Checkout payée.
 export type Commande = {
@@ -36,7 +36,7 @@ export function lireCommande(s: Stripe.Checkout.Session): Commande {
     total: tailles.reduce((a, t) => a + t.qte, 0),
     montant: ((s.amount_total ?? 0) / 100).toLocaleString("fr-FR", { style: "currency", currency: (s.currency ?? "eur").toUpperCase() }),
     livraison,
-    retrait: livraison ? RETRAITS[livraison].titre : "Non précisé",
+    retrait: livraison ? retrait(livraison).titre : "Non précisé",
     paiement: typeof s.payment_intent === "string" ? s.payment_intent : (s.payment_intent?.id ?? null),
   };
 }

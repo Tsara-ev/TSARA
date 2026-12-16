@@ -14,7 +14,9 @@ const ETAPES = [
   },
   {
     titre: "Un repas tendu à un enfant",
-    texte: "Avec cet argent, CLA Book organise ses maraudes et va elle-même à la rencontre des enfants, un repas après l'autre. La prochaine : le 25 décembre 2026, jour de Noël, à Antananarivo.",
+    texte: "Avec cet argent, CLA Book organise ses maraudes et va elle-même à la rencontre des enfants, un repas après l'autre.",
+    // Retirée dès le 25 déc. (la date sera passée) ; rien à la place tant que CLA Book n'annonce pas la suivante.
+    avantNoel: " La prochaine : le 25 décembre 2026, jour de Noël, à Antananarivo.",
   },
 ];
 

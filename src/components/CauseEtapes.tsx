@@ -2,14 +2,16 @@
 import { useRef, useState } from "react";
 import { motion, useMotionValueEvent, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
 import { Etoile } from "./Etoile";
+import { useAvantNoel } from "@/lib/useAvantNoel";
 
-type Etape = { titre: string; texte: string };
+type Etape = { titre: string; texte: string; avantNoel?: string };
 
 // Le trajet de ton argent, tracé au scroll : un cœur file le long du fil,
 // chaque étoile s'allume quand il l'atteint. Sans animation : tout est allumé.
 export function CauseEtapes({ etapes }: { etapes: Etape[] }) {
   const ref = useRef<HTMLOListElement>(null);
   const reduit = useReducedMotion();
+  const avant = useAvantNoel();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 80%", "end 60%"] });
   const p = useSpring(scrollYProgress, { stiffness: 120, damping: 24, mass: 0.4 });
   const [atteint, setAtteint] = useState(reduit ? etapes.length : 0);
@@ -48,7 +50,7 @@ export function CauseEtapes({ etapes }: { etapes: Etape[] }) {
                 <span className="mr-2 text-nuit/60 tabular-nums">{i + 1}.</span>
                 {e.titre}
               </span>
-              <span className="mt-2 block max-w-[34ch] text-lg text-papier/90">{e.texte}</span>
+              <span className="mt-2 block max-w-[34ch] text-lg text-papier/90">{e.texte}{avant && e.avantNoel}</span>
             </motion.span>
           </li>
         );
