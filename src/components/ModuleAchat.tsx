@@ -2,7 +2,8 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion, useAnimate, useReducedMotion } from "motion/react";
+import { track } from "@vercel/analytics";
 import { Tee3D, type TeeCommande } from "./Tee3D";
 import { Coeurs } from "./Coeurs";
 import { Etoile } from "./Etoile";
@@ -10,9 +11,13 @@ import { usePanier } from "@/lib/panier";
 import { PRICE_EUR, SIZES, EDITION, type Size } from "@/lib/product";
 import { useRetraitRennes } from "@/lib/useRetraitRennes";
 
-export function ModuleAchat() {
+export function ModuleAchat({ stockServeur }: { stockServeur: Record<Size, number> | null }) {
   const reduit = useReducedMotion();
-  const { ajouter, ouvrir, stock: stockVivant } = usePanier();
+  const { ajouter, ouvrir, stock: stockVivant, stockCharge } = usePanier();
+  // Jamais de chiffre faux : le stock rendu avec la page, puis le stock frais ; rien tant qu'aucun n'est connu.
+  const stockAffiche = stockCharge ? stockVivant : stockServeur;
+  const restant = stockAffiche ? SIZES.reduce((a, s) => a + stockAffiche[s], 0) : null;
+  const [rangee, animerRangee] = useAnimate<HTMLDivElement>();
   const rennesOuvert = useRetraitRennes();
   const [taille, setTaille] = useState<Size | null>(null);
   const [erreur, setErreur] = useState("");
@@ -23,13 +28,17 @@ export function ModuleAchat() {
   const ajouterAuPanier = () => {
     if (!taille) {
       setErreur("Choisis d'abord ta taille, juste au-dessus.");
+      // Les languettes rebondissent et la première taille dispo prend le focus.
+      rangee.current?.querySelector<HTMLInputElement>("input:not(:disabled)")?.focus();
+      if (!reduit && rangee.current) animerRangee(rangee.current, { y: [0, -10, 0, -4, 0] }, { duration: 0.45, ease: "easeOut" });
       return;
     }
-    if (stockVivant[taille] === 0) {
+    if (stockAffiche?.[taille] === 0) {
       setErreur(`Le ${taille} est épuisé. Choisis une autre taille.`);
       return;
     }
     if (vol) return; // un t-shirt est déjà en l'air
+    track("ajout_panier", { taille });
     const depart = reduit ? null : tee.current?.envoler();
     const cible = document.querySelector("[data-cible-panier]")?.getBoundingClientRect();
     if (!depart || !cible) {
@@ -61,7 +70,8 @@ export function ModuleAchat() {
           {gerbe && createPortal(<Coeurs key={gerbe.id} origine={gerbe.rect} />, document.body)}
         </div>
 
-        <div>
+        {/* Sous lg (une seule colonne), le prix, les tailles et le bouton passent avant la description. */}
+        <div className="flex flex-col">
           <p className="mb-4 font-affiche text-2xl uppercase text-rouge">Le projet du moment</p>
           <h2 id="achat-titre" className="font-display text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.92] text-papier">
             TSARA X CLA
@@ -71,16 +81,16 @@ export function ModuleAchat() {
             href="https://www.instagram.com/cla.book/"
             target="_blank"
             rel="noopener"
-            className="mt-5 inline-flex items-center gap-3 text-sm font-semibold text-papier/70 transition-colors hover:text-papier"
+            className="mt-5 inline-flex items-center gap-3 self-start text-sm font-semibold text-papier/70 transition-colors hover:text-papier"
           >
             En collaboration avec
             <Image src="/brand/cla-logo-blanc.png" alt="CLA Book" width={316} height={248} className="h-12 w-auto" />
           </a>
-          <p className="mt-5 max-w-[46ch] text-lg text-papier/80">
+          <p className="mt-5 max-w-[46ch] text-lg text-papier/80 max-lg:order-1 max-lg:mt-8">
             Designé par TSARA pour « Un peu d&apos;amour », la collection 2027 de CLA Book, marque indépendante basée à Madagascar. Un t-shirt blanc : devant, TSARA en grand et en rouge, signé « Limited edition TSARA x CLA » ; au dos, une photo de foule en noir et blanc sous une rangée d&apos;étoiles rouges, et la calligraphie « Fitiavana Kely » : « un peu d&apos;amour » en malgache. Édition limitée à {EDITION} pièces. Et 100 % des bénéfices partent aux maraudes de CLA Book, qui vont porter des repas aux enfants dans le besoin.
           </p>
           {rennesOuvert && (
-            <p className="mt-3 max-w-[46ch] text-lg font-semibold text-papier">
+            <p className="mt-3 max-w-[46ch] text-lg font-semibold text-papier max-lg:order-1">
               Une idée de cadeau qui fait du bien : à Rennes, tu peux le récupérer en main propre avant le 25 décembre.
             </p>
           )}
@@ -89,13 +99,23 @@ export function ModuleAchat() {
             <span className="whitespace-nowrap font-display text-6xl leading-none text-papier">{PRICE_EUR} €</span>
             <span className="pb-1 text-sm text-papier/60">t-shirt blanc, tirage rouge et noir devant et dos</span>
           </div>
+          {/* Compteur calculé depuis le stock réel (somme des tailles restantes). */}
+          <p className="mt-3 min-h-7 font-affiche text-xl uppercase tracking-wide text-papier/85">
+            {restant === null ? (
+              <span aria-hidden className="block h-7 w-48 rounded bg-papier/10" />
+            ) : (
+              <>
+                <span className="tabular-nums text-papier">{restant}</span> sur {EDITION} encore dispo
+              </>
+            )}
+          </p>
 
           {/* Les languettes du flyer : on arrache sa taille */}
-          <fieldset className="mt-8">
+          <fieldset id="taille" className="mt-6 scroll-mt-24">
             <legend className="mb-3 font-affiche text-xl uppercase tracking-wide">Ta taille</legend>
-            <div className="grid grid-cols-4 border-t-2 border-dashed border-papier/50">
+            <div ref={rangee} className="grid grid-cols-4 border-t-2 border-dashed border-papier/50">
               {SIZES.map((s) => {
-                const stock = stockVivant[s];
+                const stock = stockAffiche ? stockAffiche[s] : null;
                 const choisi = taille === s;
                 return (
                   <label key={s} className="relative cursor-pointer border-r-2 border-dashed border-papier/50 last:border-r-0">
@@ -124,7 +144,11 @@ export function ModuleAchat() {
                       transition={{ type: "spring", stiffness: 420, damping: 20 }}
                     >
                       <span className="font-affiche text-4xl leading-none">{s}</span>
-                      <span className="text-xs tabular-nums opacity-80">{stock === 0 ? "épuisé" : `${stock} pièces`}</span>
+                      {stock === null ? (
+                        <span aria-hidden className="block h-4 w-12 rounded bg-papier/15" />
+                      ) : (
+                        <span className="text-xs tabular-nums opacity-80">{stock === 0 ? "épuisé" : `${stock} pièces`}</span>
+                      )}
                     </motion.span>
                   </label>
                 );
@@ -149,7 +173,7 @@ export function ModuleAchat() {
                 className="flex items-center gap-3"
               >
                 <Etoile className="h-5 w-5 text-jaune" />
-                {taille ? `Ajouter le ${taille} · ${PRICE_EUR} €` : `Ajouter au panier · ${PRICE_EUR} €`}
+                {taille ? `Ajouter le ${taille} · ${PRICE_EUR} €` : "Choisis ta taille"}
               </motion.span>
             </AnimatePresence>
           </motion.button>

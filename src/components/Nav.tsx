@@ -21,9 +21,13 @@ export function Nav() {
           TSARA
         </Link>
         <div className="flex items-center gap-1 rounded-full bg-nuit/85 p-1 text-sm font-semibold backdrop-blur-md md:gap-2">
-          <Link href="/#t-shirt" className="rounded-full bg-rouge px-3 py-2.5 text-white hover:bg-[#f0262c] sm:px-4">
+          <Link href="/#t-shirt" className="flex min-h-11 items-center whitespace-nowrap rounded-full bg-rouge px-2.5 text-white hover:bg-[#f0262c] sm:px-4">
             <span className="sm:hidden">T-shirt</span>
             <span className="hidden sm:inline">Le t-shirt</span>
+          </Link>
+          {/* Sur téléphone, « Soirées » n'a pas la place : la prochaine date mène droit au billet. */}
+          <Link href="/#prochaine-soiree" className="flex min-h-11 items-center rounded-full px-2 tabular-nums hover:bg-papier/10 sm:hidden">
+            31.12<span className="sr-only">, la prochaine soirée</span>
           </Link>
           <Link href="/#soirees" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 sm:block">Soirées</Link>
           <Link href="/#tsara" className="hidden rounded-full px-4 py-2.5 hover:bg-papier/10 md:block">TSARA</Link>
@@ -38,7 +42,8 @@ export function Nav() {
             aria-label={`Ouvrir le panier, ${nombre} article${nombre > 1 ? "s" : ""}`}
           >
             <Sac />
-            <span>Panier</span>
+            {/* Sous 400 px, le mot cède sa place au lien 31.12 (le bouton garde son nom accessible). */}
+            <span className="max-[399px]:hidden">Panier</span>
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
                 key={pulsation + "-" + nombre}

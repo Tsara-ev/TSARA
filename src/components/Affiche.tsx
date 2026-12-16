@@ -49,7 +49,7 @@ export function Affiche() {
             <span className="px-4">
               <span className="block font-affiche text-[clamp(1.3rem,2.3vw,2rem)] uppercase leading-none">Nouveau !</span>
               <span className="mt-1 block text-sm font-bold leading-tight">Le t-shirt TSARA X CLA</span>
-              <span className="mt-1 block font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-none text-rouge">30 €</span>
+              <span className="mt-1 block font-display text-[clamp(1.4rem,2.4vw,2rem)] leading-none">30 €</span>
               <span className="mt-1.5 block text-xs font-bold uppercase leading-tight">40 pièces · 100 % pour CLA Book</span>
             </span>
           </a>

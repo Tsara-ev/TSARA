@@ -20,6 +20,7 @@ type Panier = {
   vider: () => void;
   pulsation: number; // s'incrémente à chaque ajout, pour animer le compteur
   stock: Record<Size, number>; // stock vivant (depuis Stripe), stock initial en attendant
+  stockCharge: boolean; // vrai une fois le stock vivant reçu : avant, ne pas l'afficher
   rafraichirStock: () => void;
 };
 
@@ -37,6 +38,7 @@ export function PanierProvider({ children }: { children: React.ReactNode }) {
   const [ouvert, setOuvert] = useState(false);
   const [pulsation, setPulsation] = useState(0);
   const [stock, setStock] = useState<Record<Size, number>>(stockConnu);
+  const [stockCharge, setStockCharge] = useState(false);
 
   const rafraichirStock = useCallback(() => {
     fetch("/api/stock", { cache: "no-store" })
@@ -45,6 +47,7 @@ export function PanierProvider({ children }: { children: React.ReactNode }) {
         if (!d?.stock) return;
         stockConnu = d.stock;
         setStock(d.stock);
+        setStockCharge(true);
         // Le panier ne garde jamais plus que ce qui reste.
         setLignes((ls) => {
           const next = ls.map((l) => ({ ...l, qty: Math.min(l.qty, max(l.size)) })).filter((l) => l.qty > 0);
@@ -117,9 +120,10 @@ export function PanierProvider({ children }: { children: React.ReactNode }) {
       vider,
       pulsation,
       stock,
+      stockCharge,
       rafraichirStock,
     };
-  }, [lignes, livraison, ouvert, ajouter, changerQte, retirer, ouvrir, fermer, vider, pulsation, stock, rafraichirStock]);
+  }, [lignes, livraison, ouvert, ajouter, changerQte, retirer, ouvrir, fermer, vider, pulsation, stock, stockCharge, rafraichirStock]);
 
   return <Ctx.Provider value={valeur}>{children}</Ctx.Provider>;
 }

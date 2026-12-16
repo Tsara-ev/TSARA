@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { CauseEtapes } from "./CauseEtapes";
 import { MemeGeste } from "./MemeGeste";
+import { BoutonJePrends } from "./BoutonJePrends";
 
 const ETAPES = [
   {
@@ -42,6 +43,7 @@ export function Cause() {
         </a>
         <CauseEtapes etapes={ETAPES} />
         <MemeGeste />
+        <BoutonJePrends />
       </div>
       <div className="flex flex-col items-center gap-6 bg-papier px-4 py-10 text-nuit md:flex-row md:justify-center md:gap-12">
         <a href="https://clabook.com" target="_blank" rel="noopener" aria-label="CLA Book, le site de la marque" className="transition-transform duration-200 ease-out hover:-rotate-3 hover:scale-105">

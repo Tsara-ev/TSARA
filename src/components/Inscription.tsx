@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { track } from "@vercel/analytics";
 
 type Etat = { t: "repos" } | { t: "envoi" } | { t: "ok"; apercu: boolean } | { t: "erreur"; msg: string };
 
@@ -35,6 +36,7 @@ export function Inscription() {
               });
               const d = await r.json().catch(() => ({}));
               if (!r.ok) throw new Error(d.error ?? "L'inscription n'a pas marché. Réessaie.");
+              track("inscription_newsletter"); // sans e-mail ni donnée perso
               setEtat({ t: "ok", apercu: Boolean(d.apercu) });
             } catch (err) {
               setEtat({ t: "erreur", msg: err instanceof Error ? err.message : "Erreur inattendue." });

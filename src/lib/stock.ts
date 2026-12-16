@@ -1,5 +1,6 @@
 import "server-only";
 import type Stripe from "stripe";
+import { cacheLife } from "next/cache";
 import { getStripe } from "./stripe";
 import { INITIAL_STOCK, SIZES, type Size } from "./product";
 
@@ -41,4 +42,17 @@ export async function getStock({ frais = false } = {}): Promise<Record<Size, num
   const stock = Object.fromEntries(SIZES.map((s) => [s, Math.max(0, INITIAL_STOCK[s] - pris[s])])) as Record<Size, number>;
   cache = { t: Date.now(), stock };
   return stock;
+}
+
+// Stock rendu avec la page (régénéré au plus toutes les minutes), pour ne jamais afficher un chiffre faux
+// au chargement. Le navigateur relit ensuite le stock frais via /api/stock. null si Stripe ne répond pas :
+// la page affiche alors un emplacement neutre en attendant.
+export async function getStockPourPage(): Promise<Record<Size, number> | null> {
+  "use cache";
+  cacheLife("minutes");
+  try {
+    return await getStock();
+  } catch {
+    return null;
+  }
 }
