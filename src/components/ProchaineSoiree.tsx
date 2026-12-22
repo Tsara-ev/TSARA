@@ -1,8 +1,9 @@
 "use client";
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useAnimate, useInView, useReducedMotion } from "motion/react";
 import { track } from "@vercel/analytics";
+import { Etoile } from "./Etoile";
 
 const SHOTGUN = "https://shotgun.live/events/tsara-friends";
 const DEBUT = new Date("2026-12-31T22:00:00+01:00").getTime();
@@ -39,23 +40,104 @@ export function ProchaineSoiree() {
 
         <CompteARebours />
 
-        <p className="mt-7 flex min-h-16 items-center justify-center rounded-xl bg-rouge px-6 font-display text-[clamp(1.6rem,3vw,2.4rem)] uppercase leading-none text-blanc shadow-[0_4px_0_var(--color-papier)]">
-          Sold out
-        </p>
+        <Tampon />
         <p className="mt-5 font-semibold">Pas de panique : billetterie sur place à 20&nbsp;€, dans la limite de la jauge disponible.</p>
-        <a
-          href={SHOTGUN}
-          target="_blank"
-          rel="noopener"
-          onClick={() => track("clic_shotgun", { depuis: "liste-attente" })}
-          className="mt-5 flex min-h-14 items-center justify-center gap-3 rounded-xl border-2 border-papier px-2 text-center font-affiche text-xl uppercase leading-tight text-papier transition-colors hover:bg-papier hover:text-nuit active:scale-[0.98] md:text-2xl"
-        >
-          S&apos;inscrire sur liste d&apos;attente
-          <svg viewBox="0 0 24 24" className="hidden h-6 w-6 shrink-0 sm:block" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-        </a>
+        <TalonListeAttente />
         <p className="mt-3 text-sm text-papier/75">La liste d&apos;attente, c&apos;est pour les chanceux : si quelqu&apos;un revend sa place, tu pourras peut-être la récupérer.</p>
       </div>
     </div>
+  );
+}
+
+// Le SOLD OUT tombe comme un coup de tampon quand il arrive à l'écran. On peut retamponner autant qu'on veut :
+// chaque coup tombe un peu de travers et fait sauter des étoiles.
+const ETOILES = [[-120, -46], [-64, -70], [0, -80], [64, -70], [120, -46], [-96, 52], [0, 66], [96, 52]];
+function Tampon() {
+  const reduit = useReducedMotion();
+  const [zone, animer] = useAnimate<HTMLDivElement>();
+  const vu = useInView(zone, { once: true, amount: 0.8 });
+  const coups = useRef(0);
+
+  const frapper = () => {
+    if (reduit || !zone.current) return;
+    const angle = [-2, 1.5, -3, 2.5][coups.current++ % 4];
+    animer("[data-encre]", { scale: [null, 1.22, 0.95, 1], rotate: [null, angle * 2, angle, angle] }, { duration: 0.42, times: [0, 0.4, 0.75, 1], ease: ["easeOut", "easeIn", "easeOut"] });
+    zone.current.querySelectorAll("[data-etoile]").forEach((e, i) => {
+      const [x, y] = ETOILES[i];
+      animer(e, { x: [0, x], y: [0, y], scale: [0.4, 1, 0], rotate: [0, x > 0 ? 160 : -160], opacity: [1, 1, 0] }, { duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] });
+    });
+  };
+
+  useEffect(() => {
+    if (vu) frapper();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- un seul coup automatique, à l'arrivée à l'écran
+  }, [vu]);
+
+  return (
+    // Un simple plaisir au toucher, sans action derrière : pas un bouton pour les lecteurs d'écran.
+    <div
+      ref={zone}
+      onClick={() => {
+        frapper();
+        if (!reduit) navigator.vibrate?.(18);
+      }}
+      className="relative mt-7 cursor-pointer touch-manipulation select-none"
+    >
+      {ETOILES.map((_, i) => (
+        <span key={i} data-etoile aria-hidden className={`pointer-events-none absolute left-1/2 top-1/2 -ml-2.5 -mt-2.5 opacity-0 ${i % 2 ? "text-papier" : "text-rouge"}`}>
+          <Etoile className="h-5 w-5" />
+        </span>
+      ))}
+      <p
+        data-encre
+        className="relative flex min-h-16 items-center justify-center rounded-xl bg-rouge px-6 font-display text-[clamp(1.6rem,3vw,2.4rem)] uppercase leading-none text-blanc shadow-[0_4px_0_var(--color-papier)]"
+      >
+        Sold out
+      </p>
+    </div>
+  );
+}
+
+// La liste d'attente en ticket : le talon se soulève au survol et s'arrache au clic, pendant que Shotgun s'ouvre.
+function TalonListeAttente() {
+  const reduit = useReducedMotion();
+  const [arrache, setArrache] = useState(false);
+  useEffect(() => {
+    if (!arrache) return;
+    const t = setTimeout(() => setArrache(false), 900);
+    return () => clearTimeout(t);
+  }, [arrache]);
+  return (
+    <motion.a
+      href={SHOTGUN}
+      target="_blank"
+      rel="noopener"
+      // Le lien natif ouvre Shotgun tout de suite (pas de bloqueur de pop-up) ; le talon se détache en même temps.
+      onClick={() => {
+        track("clic_shotgun", { depuis: "liste-attente" });
+        setArrache(true);
+      }}
+      initial="repos"
+      animate={arrache && !reduit ? "arrache" : "repos"}
+      whileHover={reduit || arrache ? undefined : "survol"}
+      whileTap={reduit ? undefined : { scale: 0.98 }}
+      className="group mt-5 flex min-h-14 items-stretch font-affiche text-xl uppercase leading-tight text-papier md:text-2xl"
+    >
+      <span className="flex flex-1 items-center justify-center rounded-l-xl border-2 border-r-0 border-papier px-2 text-center transition-colors group-hover:bg-papier group-hover:text-nuit">
+        S&apos;inscrire sur liste d&apos;attente
+      </span>
+      <motion.span
+        aria-hidden
+        className="grid w-11 shrink-0 origin-top-left place-items-center rounded-r-xl border-2 border-dashed border-papier bg-nuit text-rouge md:w-16"
+        variants={{
+          repos: { x: 0, y: 0, rotate: 0, opacity: 1, transition: { type: "spring", stiffness: 400, damping: 22 } },
+          survol: { x: 3, rotate: 7, transition: { type: "spring", stiffness: 400, damping: 18 } },
+          arrache: { x: [0, 8, 16], y: [0, 4, 34], rotate: [0, 9, 20], opacity: [1, 1, 0], transition: { duration: 0.4, times: [0, 0.35, 1], ease: [0.45, 0, 0.2, 1] } },
+        }}
+      >
+        <Etoile className="h-5 w-5 md:h-6 md:w-6" />
+      </motion.span>
+    </motion.a>
   );
 }
 
