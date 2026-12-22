@@ -42,6 +42,7 @@ export function ProchaineSoiree() {
         <p className="mt-7 flex min-h-16 items-center justify-center rounded-xl bg-rouge px-6 font-display text-[clamp(1.6rem,3vw,2.4rem)] uppercase leading-none text-blanc shadow-[0_4px_0_var(--color-papier)]">
           Sold out
         </p>
+        <p className="mt-5 font-semibold">Pas de panique : billetterie sur place à 20&nbsp;€, dans la limite de la jauge disponible.</p>
         <a
           href={SHOTGUN}
           target="_blank"
@@ -52,6 +53,7 @@ export function ProchaineSoiree() {
           S&apos;inscrire sur liste d&apos;attente
           <svg viewBox="0 0 24 24" className="hidden h-6 w-6 shrink-0 sm:block" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
         </a>
+        <p className="mt-3 text-sm text-papier/75">La liste d&apos;attente, c&apos;est pour les chanceux : si quelqu&apos;un revend sa place, tu pourras peut-être la récupérer.</p>
       </div>
     </div>
   );
