@@ -26,7 +26,7 @@ export function DonneesStructurees() {
     location: { "@type": "Place", name: "Grand Bain", address: { "@type": "PostalAddress", addressLocality: "Rennes", addressCountry: "FR" } },
     image: [`${SITE.url}/brand/affiche-v.jpg`],
     organizer: { "@id": `${SITE.url}/#tsara` },
-    offers: { "@type": "Offer", url: "https://shotgun.live/events/tsara-friends", availability: "https://schema.org/InStock" },
+    offers: { "@type": "Offer", url: "https://shotgun.live/events/tsara-friends", availability: "https://schema.org/SoldOut" },
   };
   const tshirt = {
     "@type": "Product",

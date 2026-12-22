@@ -2,39 +2,27 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { track } from "@vercel/analytics";
-import { Etoile } from "./Etoile";
 
-const SHOTGUN = "https://shotgun.live/events/tsara-friends";
 const DEBUT = new Date("2026-12-31T22:00:00+01:00").getTime();
 const FIN = new Date("2027-01-01T06:00:00+01:00").getTime();
 
 // La prochaine soirée en billet : l'affiche à gauche, le talon à droite.
-// On arrache le talon pour prendre sa place (la page Shotgun s'ouvre en même temps).
+// La prévente Shotgun est épuisée (22 déc. 2026) : plus de lien vers la billetterie, le talon affiche SOLD OUT.
 export function ProchaineSoiree() {
   const reduit = useReducedMotion();
-  const [arrache, setArrache] = useState(0);
   return (
     <div id="prochaine-soiree" className="relative grid scroll-mt-20 overflow-hidden rounded-2xl bg-nuit text-papier md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
       {/* L'affiche */}
-      <motion.a
-        href={SHOTGUN}
-        target="_blank"
-        rel="noopener"
-        aria-label="L'affiche de TSARA & Friends, 31 décembre 2026 au Grand Bain. Ouvrir la billetterie"
-        onClick={() => track("clic_shotgun", { depuis: "affiche" })}
-        className="relative block p-4 md:p-6"
-        whileHover={reduit ? undefined : "survol"}
-      >
+      <motion.div className="relative p-4 md:p-6" whileHover={reduit ? undefined : "survol"}>
         <motion.span
           className="relative block aspect-[1203/1600] overflow-hidden rounded-md shadow-[0_18px_40px_-14px_rgb(0_0_0/0.8)]"
           initial={{ rotate: -2.5 }}
           variants={{ survol: { rotate: 0, scale: 1.02 } }}
           transition={{ type: "spring", stiffness: 300, damping: 22 }}
         >
-          <Image src="/brand/affiche-v.jpg" alt="" fill sizes="(min-width: 768px) 36vw, 92vw" className="object-cover" />
+          <Image src="/brand/affiche-v.jpg" alt="L'affiche de TSARA & Friends, 31 décembre 2026 au Grand Bain" fill sizes="(min-width: 768px) 36vw, 92vw" className="object-cover" />
         </motion.span>
-      </motion.a>
+      </motion.div>
 
       {/* Le talon */}
       <div className="relative border-t-2 border-dashed border-papier/30 p-6 md:border-l-2 md:border-t-0 md:p-10">
@@ -49,35 +37,9 @@ export function ProchaineSoiree() {
 
         <CompteARebours />
 
-        <motion.a
-          href={SHOTGUN}
-          target="_blank"
-          rel="noopener"
-          // Le lien natif ouvre Shotgun tout de suite (pas de bloqueur de pop-up) ; le talon se détache en même temps.
-          onClick={() => {
-            track("clic_shotgun", { depuis: "talon" });
-            setArrache((n) => n + 1);
-          }}
-          className="group relative mt-7 flex min-h-16 items-stretch overflow-visible font-affiche text-2xl uppercase text-blanc"
-        >
-          <span className="flex flex-1 items-center justify-center gap-3 rounded-l-xl bg-rouge px-6 shadow-[0_4px_0_var(--color-papier)] transition-colors group-hover:bg-[#f0262c]">
-            Prendre ma place
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
-          </span>
-          {/* Le talon détachable : il se soulève au survol et s'arrache au clic */}
-          <motion.span
-            aria-hidden
-            className="grid w-16 origin-top-left place-items-center rounded-r-xl border-l-2 border-dashed border-nuit/50 bg-rouge shadow-[0_4px_0_var(--color-papier)]"
-            initial={false}
-            animate={arrache && !reduit ? { x: [0, 8, 16], y: [0, 4, 30], rotate: [0, 9, 18], opacity: [1, 1, 0] } : { x: 0, y: 0, rotate: 0, opacity: 1 }}
-            whileHover={reduit ? undefined : { rotate: 7, x: 3 }}
-            transition={arrache ? { duration: 0.38, times: [0, 0.35, 1], ease: [0.45, 0, 0.2, 1] } : { type: "spring", stiffness: 400, damping: 18 }}
-            onAnimationComplete={() => arrache && setTimeout(() => setArrache(0), 400)}
-          >
-            <Etoile className="h-6 w-6 text-jaune" />
-          </motion.span>
-        </motion.a>
-        <p className="mt-3 text-center text-sm text-papier/60">Billetterie sur Shotgun · places limitées</p>
+        <p className="mt-7 flex min-h-16 items-center justify-center rounded-xl bg-rouge px-6 font-display text-[clamp(1.6rem,3vw,2.4rem)] uppercase leading-none text-blanc shadow-[0_4px_0_var(--color-papier)]">
+          Sold out
+        </p>
       </div>
     </div>
   );
