@@ -2,12 +2,14 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { track } from "@vercel/analytics";
 
+const SHOTGUN = "https://shotgun.live/events/tsara-friends";
 const DEBUT = new Date("2026-12-31T22:00:00+01:00").getTime();
 const FIN = new Date("2027-01-01T06:00:00+01:00").getTime();
 
 // La prochaine soirée en billet : l'affiche à gauche, le talon à droite.
-// La prévente Shotgun est épuisée (22 déc. 2026) : plus de lien vers la billetterie, le talon affiche SOLD OUT.
+// La prévente Shotgun est épuisée (22 déc. 2026) : le talon affiche SOLD OUT et le bouton mène à la liste d'attente Shotgun.
 export function ProchaineSoiree() {
   const reduit = useReducedMotion();
   return (
@@ -40,6 +42,16 @@ export function ProchaineSoiree() {
         <p className="mt-7 flex min-h-16 items-center justify-center rounded-xl bg-rouge px-6 font-display text-[clamp(1.6rem,3vw,2.4rem)] uppercase leading-none text-blanc shadow-[0_4px_0_var(--color-papier)]">
           Sold out
         </p>
+        <a
+          href={SHOTGUN}
+          target="_blank"
+          rel="noopener"
+          onClick={() => track("clic_shotgun", { depuis: "liste-attente" })}
+          className="mt-5 flex min-h-14 items-center justify-center gap-3 rounded-xl border-2 border-papier px-2 text-center font-affiche text-xl uppercase leading-tight text-papier transition-colors hover:bg-papier hover:text-nuit active:scale-[0.98] md:text-2xl"
+        >
+          S&apos;inscrire sur liste d&apos;attente
+          <svg viewBox="0 0 24 24" className="hidden h-6 w-6 shrink-0 sm:block" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+        </a>
       </div>
     </div>
   );
