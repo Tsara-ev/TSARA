@@ -61,7 +61,7 @@ function Tampon() {
   const frapper = () => {
     if (reduit || !zone.current) return;
     const angle = [-2, 1.5, -3, 2.5][coups.current++ % 4];
-    animer("[data-encre]", { scale: [null, 1.22, 0.95, 1], rotate: [null, angle * 2, angle, angle] }, { duration: 0.42, times: [0, 0.4, 0.75, 1], ease: ["easeOut", "easeIn", "easeOut"] });
+    animer("[data-encre]", { scale: [null, 1.12, 0.94, 1], rotate: [null, angle * 2, angle, angle] }, { duration: 0.42, times: [0, 0.4, 0.75, 1], ease: ["easeOut", "easeIn", "easeOut"] });
     zone.current.querySelectorAll("[data-etoile]").forEach((e, i) => {
       const [x, y] = ETOILES[i];
       animer(e, { x: [0, x], y: [0, y], scale: [0.4, 1, 0], rotate: [0, x > 0 ? 160 : -160], opacity: [1, 1, 0] }, { duration: 0.6, delay: 0.3, ease: [0.16, 1, 0.3, 1] });
