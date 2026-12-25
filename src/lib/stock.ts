@@ -2,10 +2,10 @@ import "server-only";
 import type Stripe from "stripe";
 import { cacheLife } from "next/cache";
 import { getStripe } from "./stripe";
-import { INITIAL_STOCK, SIZES, type Size } from "./product";
+import { INITIAL_STOCK, SIZES, VENTES_HORS_SITE, type Size } from "./product";
 
 // Le stock vivant se calcule à partir de Stripe, sans base de données :
-// stock = stock initial − t-shirts payés (hors remboursés) − t-shirts réservés (paiement en cours, 30 min max).
+// stock = stock initial − ventes hors site − t-shirts payés (hors remboursés) − t-shirts réservés (paiement en cours, 30 min max).
 // Chaque compte Stripe (test ou réel) a donc son propre stock, qui part de INITIAL_STOCK.
 
 export const RESERVATION_MIN = 30; // durée de vie d'une session de paiement Stripe (minimum autorisé)
@@ -26,6 +26,7 @@ export async function getStock({ frais = false } = {}): Promise<Record<Size, num
 
   const stripe = getStripe();
   const pris = Object.fromEntries(SIZES.map((s) => [s, 0])) as Record<Size, number>;
+  for (const v of VENTES_HORS_SITE) pris[v.taille] += v.qte;
 
   for await (const s of stripe.checkout.sessions.list({ status: "complete", limit: 100, expand: ["data.payment_intent.latest_charge"] })) {
     if (s.payment_status !== "paid" && s.payment_status !== "no_payment_required") continue;

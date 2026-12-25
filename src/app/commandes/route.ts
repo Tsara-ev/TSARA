@@ -3,7 +3,7 @@ import type Stripe from "stripe";
 import { getStripe } from "@/lib/stripe";
 import { lireCommande, resumeTailles, type Commande } from "@/lib/commande";
 import { esc } from "@/lib/mail";
-import { INITIAL_STOCK, SIZES } from "@/lib/product";
+import { INITIAL_STOCK, SIZES, VENTES_HORS_SITE } from "@/lib/product";
 
 // Suivi des commandes, réservé au crew : https://tsaraevents.com/commandes
 // Identifiant « tsara », mot de passe = variable COMMANDES_MOT_DE_PASSE (Vercel).
@@ -56,6 +56,7 @@ export async function GET(request: Request) {
 
   const vendus = Object.fromEntries(SIZES.map((s) => [s, 0])) as Record<string, number>;
   for (const l of actives) for (const t of l.tailles) vendus[t.taille] = (vendus[t.taille] ?? 0) + t.qte;
+  for (const v of VENTES_HORS_SITE) vendus[v.taille] += v.qte;
   const total = Object.values(vendus).reduce((a, b) => a + b, 0);
   const aRemettre = actives.filter((l) => !l.remis);
 
@@ -93,6 +94,7 @@ ${l.paiement && !l.rembourse ? `<form method="post"><input type="hidden" name="p
 </div>`,
   )
   .join("")}
+${VENTES_HORS_SITE.map((v) => `<div class="carte"><div><h2>${esc(`${v.qte} × ${v.taille}`)}<span class="tag ok">Hors site</span></h2><p>Vendu en main propre, sans passer par le site · ${esc(v.note)}</p></div><span></span></div>`).join("")}
 </main></body></html>`;
   return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store", "X-Robots-Tag": "noindex" } });
 }

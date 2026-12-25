@@ -9,6 +9,12 @@ export const SIZES = Object.keys(INITIAL_STOCK) as Size[];
 export const EDITION = Object.values(INITIAL_STOCK).reduce((a, b) => a + b, 0); // 40
 export const MAX_QTY = 3;
 
+// T-shirts vendus en main propre, sans passer par le site (Stripe ne les voit pas).
+// Déduits du stock (lib/stock.ts) et affichés dans /commandes. INITIAL_STOCK ne bouge pas : l'édition reste à 40.
+export const VENTES_HORS_SITE: { taille: Size; qte: number; note: string }[] = [
+  { taille: "M", qte: 1, note: "signalé le 24 déc. 2026" },
+];
+
 // Deux façons de récupérer le t-shirt (pas d'envoi postal pour l'instant).
 // « rennes » : en main propre à Rennes, lieu fixé avec l'acheteur (décision du 11 déc. 2026).
 // Jusqu'au 24 déc., on parle de « avant Noël » ; dès le 25 déc. 00:00 (Paris), la remise à Rennes continue sans date (décision du 16 déc. 2026).
