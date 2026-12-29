@@ -11,12 +11,14 @@ export function BarreAchatMobile() {
     const video = document.getElementById("video-tsara");
     let achatVisible = false;
     let videoVisible = false;
-    const io = new IntersectionObserver(([e]) => {
+    const io = new IntersectionObserver((entrees) => {
+      const e = entrees[entrees.length - 1]; // le plus récent, si plusieurs arrivent groupés
       achatVisible = e.isIntersecting;
       maj();
     });
     const ioVideo = new IntersectionObserver(
-      ([e]) => {
+      (entrees) => {
+        const e = entrees[entrees.length - 1]; // le plus récent, si plusieurs arrivent groupés
         videoVisible = e.isIntersecting;
         maj();
       },

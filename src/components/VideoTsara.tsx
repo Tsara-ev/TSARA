@@ -154,7 +154,8 @@ export function VideoTsara() {
     };
     v.addEventListener("ended", finir);
     const obs = new IntersectionObserver(
-      ([e]) => {
+      (entrees) => {
+        const e = entrees[entrees.length - 1]; // le plus récent, si plusieurs arrivent groupés
         cancelAnimationFrame(id);
         if (e.isIntersecting) {
           id = requestAnimationFrame(image);

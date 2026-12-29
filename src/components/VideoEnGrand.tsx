@@ -12,7 +12,8 @@ export function VideoEnGrand({ src, poster, label, className = "" }: { src: stri
     if (!video) return;
     const reduit = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const obs = new IntersectionObserver(
-      ([e]) => {
+      (entrees) => {
+        const e = entrees[entrees.length - 1]; // le plus récent, si plusieurs arrivent groupés
         if (e.isIntersecting) {
           if (!reduit) video.play().catch(() => {});
           return;
