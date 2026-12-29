@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { PRICE_EUR } from "@/lib/product";
 
-// Sur téléphone, la barre d'achat suit dès qu'on quitte l'affiche (sauf sur la section t-shirt elle-même, et sur la vidéo dont elle cacherait la réglette du son).
+// Sur téléphone, la barre d'achat suit dès qu'on quitte l'affiche (sauf sur la section t-shirt elle-même, et sur la vidéo dont elle cacherait la piste du jeu).
 export function BarreAchatMobile() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
