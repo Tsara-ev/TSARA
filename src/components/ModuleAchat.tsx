@@ -7,6 +7,7 @@ import { track } from "@vercel/analytics";
 import { Tee3D, type TeeCommande } from "./Tee3D";
 import { Coeurs } from "./Coeurs";
 import { Etoile } from "./Etoile";
+import { FilmTshirt } from "./FilmTshirt";
 import { usePanier } from "@/lib/panier";
 import { PRICE_EUR, SIZES, EDITION, type Size } from "@/lib/product";
 import { useAvantNoel } from "@/lib/useAvantNoel";
@@ -186,6 +187,7 @@ export function ModuleAchat({ stockServeur }: { stockServeur: Record<Size, numbe
           </ul>
         </div>
       </div>
+      <FilmTshirt />
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import { Affiche } from "@/components/Affiche";
+import { VideoTsara } from "@/components/VideoTsara";
 import { ModuleAchat } from "@/components/ModuleAchat";
 import { Cause } from "@/components/Cause";
 import { Manifeste } from "@/components/Manifeste";
@@ -17,7 +18,8 @@ export default async function Accueil() {
       <DonneesStructurees />
       <main>
         <Affiche />
-        {/* Jusqu'au 31 déc. 2026, le t-shirt TSARA X CLA passe juste après l'affiche. Ensuite, remettre TSARA d'abord. */}
+        <VideoTsara />
+        {/* Jusqu'au 31 déc. 2026, le t-shirt TSARA X CLA passe juste après l'affiche et la vidéo. Ensuite, remettre TSARA d'abord. */}
         <ModuleAchat stockServeur={stockServeur} />
         {/* « Où va ton argent » suit le t-shirt, puis les soirées avec le billet du 31 (16 déc. 2026). */}
         <Cause />
