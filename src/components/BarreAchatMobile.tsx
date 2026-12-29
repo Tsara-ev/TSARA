@@ -3,21 +3,32 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { PRICE_EUR } from "@/lib/product";
 
-// Sur téléphone, la barre d'achat suit dès qu'on quitte l'affiche (sauf sur la section t-shirt elle-même).
+// Sur téléphone, la barre d'achat suit dès qu'on quitte l'affiche (sauf sur la section t-shirt elle-même, et sur la vidéo dont elle cacherait la réglette du son).
 export function BarreAchatMobile() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const achat = document.getElementById("t-shirt");
+    const video = document.getElementById("video-tsara");
     let achatVisible = false;
+    let videoVisible = false;
     const io = new IntersectionObserver(([e]) => {
       achatVisible = e.isIntersecting;
       maj();
     });
-    const maj = () => setVisible(!!achat && window.scrollY > window.innerHeight * 0.5 && !achatVisible);
+    const ioVideo = new IntersectionObserver(
+      ([e]) => {
+        videoVisible = e.isIntersecting;
+        maj();
+      },
+      { threshold: 0.4 },
+    );
+    const maj = () => setVisible(!!achat && window.scrollY > window.innerHeight * 0.5 && !achatVisible && !videoVisible);
     if (achat) io.observe(achat);
+    if (video) ioVideo.observe(video);
     window.addEventListener("scroll", maj, { passive: true });
     return () => {
       io.disconnect();
+      ioVideo.disconnect();
       window.removeEventListener("scroll", maj);
     };
   }, []);

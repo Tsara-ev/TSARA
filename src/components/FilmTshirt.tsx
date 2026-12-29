@@ -1,3 +1,4 @@
+import { Compte } from "./Compte";
 import { VideoEnGrand } from "./VideoEnGrand";
 
 // Le film du t-shirt TSARA X CLA, dans la section t-shirt, avant « Où va ton argent ».
@@ -15,10 +16,7 @@ export function FilmTshirt() {
           Ce n&apos;est qu&apos;un <span className="whitespace-nowrap">t-shirt.</span> <span className="block text-rouge">Jusqu&apos;à ce qu&apos;on le porte.</span>
         </p>
         <p className="mt-5 text-sm text-papier/70">
-          Vidéo :{" "}
-          <a href="https://www.instagram.com/bisskit05/" target="_blank" rel="noopener" className="font-semibold underline hover:text-papier">
-            @bisskit05
-          </a>
+          Images : <Compte nom="bisskit05" /> · Montage : <Compte nom="33fois3" />
         </p>
       </div>
     </div>

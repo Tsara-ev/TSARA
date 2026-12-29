@@ -37,6 +37,8 @@ export default function MentionsLegales() {
         <ul>
           <li>Direction artistique et affiches : <a href="https://www.instagram.com/neolcgi/" target="_blank" rel="noopener">@neolcgi</a></li>
           <li>Photos des soirées : <a href="https://www.instagram.com/16mbro/" target="_blank" rel="noopener">Marwan Brault (@16mbro)</a></li>
+          <li>Vidéo « La fête comme on l&apos;entend » : <a href="https://www.instagram.com/33fois3/" target="_blank" rel="noopener">@33fois3</a></li>
+          <li>Film du t-shirt TSARA X CLA : images <a href="https://www.instagram.com/bisskit05/" target="_blank" rel="noopener">@bisskit05</a>, montage <a href="https://www.instagram.com/33fois3/" target="_blank" rel="noopener">@33fois3</a></li>
           <li>Vidéo du 9 octobre 2026 : <a href="https://www.instagram.com/volcavisuel/" target="_blank" rel="noopener">@volcavisuel</a></li>
           <li>Vidéo du 22 août 2026 au Morex : <a href="https://www.instagram.com/rbcvision_/" target="_blank" rel="noopener">@rbcvision_</a></li>
           <li>Titres : police Climate Crisis (licence SIL Open Font License)</li>
