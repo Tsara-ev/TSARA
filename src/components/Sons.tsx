@@ -1,5 +1,6 @@
 import { Etoile } from "./Etoile";
 import { HYMNE, lecteurSpotify } from "@/lib/sons";
+import { Lettres } from "./Lettres";
 import { LecteurAuClic } from "./LecteurAuClic";
 
 // Notre hymne : « Sarah », le morceau de nos soirées, en lecteur Spotify.
@@ -14,7 +15,7 @@ export function Sons() {
             <Etoile className="h-5 w-5 text-nuit" /> Notre hymne
           </p>
           <h2 id="hymne-titre" className="mt-3 font-display text-[clamp(3.4rem,10vw,8rem)] leading-[0.85]">
-            « Sarah »
+            <Lettres texte="« Sarah »" />
           </h2>
           <p className="mt-2 font-affiche text-2xl uppercase text-blanc/85">Kedjevara</p>
           <p className="mt-5 max-w-[40ch] text-lg text-blanc/90">

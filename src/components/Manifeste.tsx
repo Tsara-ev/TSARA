@@ -1,16 +1,11 @@
-import Image from "next/image";
 import { Etoile } from "./Etoile";
+import { Lettres } from "./Lettres";
+import { PhotosVivantes } from "./PhotosVivantes";
 
 const VALEURS = [
   ["Rassembler", "La danse, l'amusement, la rencontre avec l'autre. La musique comme langue commune, sans se soucier de qui est en face."],
   ["Comme en famille", "Les habitués, les nouveaux, les amis des amis : chacun est accueilli comme chez soi."],
   ["Prendre soin", "On profite, et on veille les uns sur les autres, du début à la fin de la nuit."],
-];
-
-const PHOTOS = [
-  ["/photos/soiree-2026-10-09-34.jpg", "Un groupe d'amis pose ensemble pendant la soirée du 9 octobre 2026"],
-  ["/photos/soiree-2026-10-09-28.jpg", "Trois amies sourient pendant la soirée"],
-  ["/photos/soiree-2026-10-09-39.jpg", "Deux amis posent à la sortie de la soirée"],
 ];
 
 // Qui est TSARA : la vision, avant tout le reste.
@@ -20,7 +15,7 @@ export function Manifeste() {
       <div className="mx-auto max-w-[1240px]">
         <p className="font-affiche text-2xl uppercase text-rouge">Qui on est</p>
         <h2 id="manifeste-titre" className="mt-4 max-w-[16ch] font-display text-[clamp(2.6rem,7vw,6rem)] leading-[0.9] text-papier">
-          Bien plus qu&apos;une soirée.
+          <Lettres texte="Bien plus qu'une soirée." />
         </h2>
 
         <div className="mt-12 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:items-start">
@@ -41,16 +36,7 @@ export function Manifeste() {
               La fête comme elle doit l&apos;être, et comme elle aurait <span className="text-rouge">toujours dû l&apos;être.</span>
             </p>
           </div>
-          <div className="grid grid-cols-[1.2fr_1fr] grid-rows-2 gap-3 md:gap-4">
-            <figure className="relative row-span-2 aspect-[3/4] overflow-hidden rounded-md bg-papier/5">
-              <Image src={PHOTOS[0][0]} alt={PHOTOS[0][1]} fill sizes="(min-width: 1024px) 340px, 55vw" className="object-cover object-[50%_80%]" />
-            </figure>
-            {PHOTOS.slice(1).map(([src, alt]) => (
-              <figure key={src} className="relative overflow-hidden rounded-md bg-papier/5">
-                <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 280px, 45vw" className="object-cover" />
-              </figure>
-            ))}
-          </div>
+          <PhotosVivantes />
         </div>
 
         <dl className="mt-20 grid gap-y-10 border-t-2 border-papier/20 pt-10 md:grid-cols-3 md:gap-x-10">

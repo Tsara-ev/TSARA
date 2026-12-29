@@ -1,9 +1,11 @@
 "use client";
 import Image from "next/image";
-import { useRef } from "react";
+import { useRef, useState } from "react";
+import { PhotoOuverte } from "./PhotoOuverte";
 
 export function Galerie({ photos }: { photos: string[] }) {
   const rail = useRef<HTMLDivElement>(null);
+  const [ouverte, setOuverte] = useState<number | null>(null);
   const aller = (sens: 1 | -1) => {
     const r = rail.current;
     if (!r) return;
@@ -25,12 +27,22 @@ export function Galerie({ photos }: { photos: string[] }) {
         {photos.map((src, i) => (
           <figure
             key={src}
-            className={`relative aspect-[2/3] w-[68vw] shrink-0 snap-center overflow-hidden rounded-md bg-nuit shadow-[0_18px_40px_-20px_rgb(0_0_0/0.6)] sm:w-[40vw] md:w-[300px] ${i % 2 ? "rotate-[1.5deg]" : "-rotate-[1.5deg]"}`}
+            className={`relative aspect-[2/3] w-[68vw] shrink-0 snap-center overflow-hidden rounded-md bg-nuit shadow-[0_18px_40px_-20px_rgb(0_0_0/0.6)] transition-transform duration-300 ease-out hover:rotate-0 hover:scale-[1.03] active:scale-[0.98] sm:w-[40vw] md:w-[300px] ${i % 2 ? "rotate-[1.5deg]" : "-rotate-[1.5deg]"}`}
           >
+            <button type="button" data-photo={i} onClick={() => setOuverte(i)} aria-label={`Voir la photo ${i + 1} en grand`} className="absolute inset-0 z-[1] cursor-zoom-in" />
             <Image src={src} alt={`Soirée TSARA du 9 octobre 2026, photo ${i + 1}`} fill sizes="(min-width: 768px) 300px, 68vw" className="object-cover" />
           </figure>
         ))}
       </div>
+      {ouverte !== null && (
+        <PhotoOuverte
+          src={photos[ouverte]}
+          onFermer={() => {
+            rail.current?.querySelector<HTMLElement>(`[data-photo="${ouverte}"]`)?.focus({ preventScroll: true });
+            setOuverte(null);
+          }}
+        />
+      )}
       <div className="mx-auto flex max-w-[1240px] justify-end gap-2 px-4 md:px-10">
         {([-1, 1] as const).map((s) => (
           <button

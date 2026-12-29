@@ -9,6 +9,7 @@ import { Sons } from "@/components/Sons";
 import { Charte } from "@/components/Charte";
 import { PiedDePage } from "@/components/PiedDePage";
 import { BarreAchatMobile } from "@/components/BarreAchatMobile";
+import { Elan } from "@/components/Elan";
 import { DonneesStructurees } from "@/components/DonneesStructurees";
 import { getStockPourPage } from "@/lib/stock";
 
@@ -17,6 +18,7 @@ export default async function Accueil() {
   return (
     <>
       <DonneesStructurees />
+      <Elan />
       <main>
         <Affiche />
         {/* Les places d'abord (29 déc. 2026) : la prochaine soirée passe juste après l'affiche, avant la vidéo et la collection. */}

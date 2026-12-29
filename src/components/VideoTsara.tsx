@@ -1,8 +1,8 @@
 "use client";
-import Image from "next/image";
 import { useEffect, useRef, useState, type CSSProperties, type MouseEvent, type PointerEvent } from "react";
 import { Etoile } from "./Etoile";
 import { Compte } from "./Compte";
+import { PhotoOuverte } from "./PhotoOuverte";
 
 // Le volume réel de la bande-son, relevé 20 fois par seconde (0 à 9) : tout le bloc bat dessus, même sans le son.
 // Relevé à l'avance plutôt qu'avec Web Audio, que l'interrupteur silencieux de l'iPhone coupe.
@@ -25,7 +25,6 @@ export function VideoTsara() {
   const poste = useRef<HTMLDivElement>(null);
   const derriere = useRef<HTMLDivElement>(null);
   const devant = useRef<HTMLDivElement>(null);
-  const fermerPhoto = useRef<HTMLButtonElement>(null);
   const ecran = useRef<HTMLButtonElement>(null);
   const ouvrirIci = useRef<(x: number, y: number) => void>(() => {});
   const appui = useRef<[number, number] | null>(null);
@@ -195,14 +194,6 @@ export function VideoTsara() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!photo) return;
-    fermerPhoto.current?.focus({ preventScroll: true });
-    const echap = (e: KeyboardEvent) => e.key === "Escape" && montrer(null);
-    window.addEventListener("keydown", echap);
-    return () => window.removeEventListener("keydown", echap);
-  }, [photo]);
-
   const basculerSon = () => {
     const v = video.current;
     if (!v) return;
@@ -311,32 +302,13 @@ export function VideoTsara() {
       <div ref={devant} aria-hidden className="pointer-events-none absolute inset-0 z-[3]" />
 
       {photo && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label="Photo de la soirée"
-          onClick={() => {
+        <PhotoOuverte
+          src={`/photos/soiree-2026-10-09-${photo}.jpg`}
+          onFermer={() => {
             montrer(null);
             ecran.current?.focus({ preventScroll: true });
           }}
-          className="fixed inset-0 z-50 grid place-items-center bg-nuit/70"
-        >
-          <figure className="photo-ouverte bg-papier p-2.5 pb-0 shadow-[0_30px_60px_-20px_#000]">
-            <div className="relative aspect-[2/3] w-[min(82vw,46svh)] bg-nuit">
-              <Image src={`/photos/soiree-2026-10-09-${photo}.jpg`} alt="Soirée TSARA du 9 octobre 2026 au Brewklyn, à Rennes" fill sizes="(min-width: 1024px) 46vh, 82vw" className="object-cover" />
-            </div>
-            <figcaption className="flex items-center justify-between gap-3 px-0.5 py-2.5 text-sm font-semibold">
-              <span>
-                TSARA au Brewklyn, 9 oct. 2026
-                <br />
-                Photo : @16mbro
-              </span>
-              <button ref={fermerPhoto} type="button" className="min-h-11 rounded-xl bg-nuit px-3.5 font-affiche text-[17px] uppercase text-etoile">
-                Fermer
-              </button>
-            </figcaption>
-          </figure>
-        </div>
+        />
       )}
     </section>
   );

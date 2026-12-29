@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Lettres } from "./Lettres";
 import { Reseaux } from "./Reseaux";
 
 export function PiedDePage() {
@@ -6,7 +7,7 @@ export function PiedDePage() {
     <footer className="bg-rouge text-nuit">
       <div className="lamba h-4" aria-hidden />
       <div className="px-4 pt-10 md:px-10">
-        <p className="font-display text-[clamp(4rem,21vw,20rem)] leading-[0.78] tracking-[-0.02em]" aria-label="TSARA">TSARA</p>
+        <p className="font-display text-[clamp(4rem,21vw,20rem)] leading-[0.78] tracking-[-0.02em]"><Lettres texte="TSARA" /></p>
       </div>
       <div className="flex flex-col gap-4 px-4 pt-8 md:flex-row md:items-center md:gap-6 md:px-10">
         <p className="font-affiche text-2xl uppercase leading-none">Suis-nous</p>

@@ -2,6 +2,8 @@ import Image from "next/image";
 import { Eclat, Etoile } from "./Etoile";
 import { Defile } from "./Defile";
 import { EntreeAffiche } from "./EntreeAffiche";
+import { FenetreCouleur } from "./FenetreCouleur";
+import { Lettres } from "./Lettres";
 
 const GENRES = ["Afro", "Shatta", "Bouyon", "Dancehall", "Salegy", "Zouk", "Konpa"];
 
@@ -33,8 +35,9 @@ export function Affiche() {
 
           <EntreeAffiche>
             <Eclat className="pointer-events-none absolute left-[2%] top-[18%] w-[78%] max-w-[760px] text-rouge/90 mix-blend-multiply" />
+            <FenetreCouleur src="/photos/soiree-2026-10-09-15.jpg" sizes="(min-width: 768px) 78vw, 100vw" className="object-cover object-[50%_30%]" />
             <h1 id="titre-tsara" className="absolute left-[4%] top-[30%] font-display text-[clamp(3.4rem,12.5vw,12rem)] leading-[0.8] text-vert lettre-affiche">
-              TSARA
+              <Lettres texte="TSARA" />
             </h1>
             <p className="absolute left-[5%] top-[calc(30%+clamp(3.1rem,10.5vw,10.5rem))] max-w-[28ch] rounded-md bg-nuit px-3 py-2 font-affiche text-[clamp(1rem,1.8vw,1.5rem)] uppercase leading-tight text-papier">
               La fête comme on l&apos;entend

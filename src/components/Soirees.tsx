@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Galerie } from "./Galerie";
+import { Lettres } from "./Lettres";
 import { Inscription } from "./Inscription";
 import { Reseaux } from "./Reseaux";
 import { VideoSoiree } from "./VideoSoiree";
@@ -19,7 +20,7 @@ export function Soirees() {
   return (
     <section id="soirees" aria-labelledby="soirees-titre" className="grain relative scroll-mt-16 bg-papier text-nuit">
       <div className="mx-auto max-w-[1240px] px-4 pt-24 md:px-10 md:pt-32">
-        <h2 id="soirees-titre" className="font-display text-[clamp(2.8rem,7vw,6rem)] leading-[0.88]">Les soirées</h2>
+        <h2 id="soirees-titre" className="font-display text-[clamp(2.8rem,7vw,6rem)] leading-[0.88]"><Lettres texte="Les soirées" /></h2>
         <p className="mt-6 max-w-[52ch] text-lg">
           Afro, shatta, bouyon, dancehall, salegy, zouk, konpa. Les DJs de TSARA aux platines, du live, et une foule qui danse ensemble. Toutes nos soirées ont affiché complet.
         </p>
