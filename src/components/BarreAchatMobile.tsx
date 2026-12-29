@@ -3,14 +3,16 @@ import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { PRICE_EUR } from "@/lib/product";
 
-// Sur téléphone, la barre d'achat suit dès qu'on quitte l'affiche (sauf sur la section t-shirt elle-même, et sur la vidéo dont elle cacherait la piste du jeu).
+// Sur téléphone, la barre d'achat suit dès qu'on quitte l'affiche (sauf sur la section t-shirt elle-même, sur le billet de la prochaine soirée et sur la vidéo, qu'elle cacherait).
 export function BarreAchatMobile() {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
     const achat = document.getElementById("t-shirt");
     const video = document.getElementById("video-tsara");
+    const billet = document.getElementById("prochaine-soiree");
     let achatVisible = false;
     let videoVisible = false;
+    let billetVisible = false;
     const io = new IntersectionObserver((entrees) => {
       const e = entrees[entrees.length - 1]; // le plus récent, si plusieurs arrivent groupés
       achatVisible = e.isIntersecting;
@@ -24,13 +26,19 @@ export function BarreAchatMobile() {
       },
       { threshold: 0.4 },
     );
-    const maj = () => setVisible(!!achat && window.scrollY > window.innerHeight * 0.5 && !achatVisible && !videoVisible);
+    const ioBillet = new IntersectionObserver((entrees) => {
+      billetVisible = entrees[entrees.length - 1].isIntersecting;
+      maj();
+    });
+    const maj = () => setVisible(!!achat && window.scrollY > window.innerHeight * 0.5 && !achatVisible && !videoVisible && !billetVisible);
     if (achat) io.observe(achat);
     if (video) ioVideo.observe(video);
+    if (billet) ioBillet.observe(billet);
     window.addEventListener("scroll", maj, { passive: true });
     return () => {
       io.disconnect();
       ioVideo.disconnect();
+      ioBillet.disconnect();
       window.removeEventListener("scroll", maj);
     };
   }, []);

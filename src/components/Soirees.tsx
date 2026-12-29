@@ -2,7 +2,6 @@ import Image from "next/image";
 import { Galerie } from "./Galerie";
 import { Inscription } from "./Inscription";
 import { Reseaux } from "./Reseaux";
-import { ProchaineSoiree } from "./ProchaineSoiree";
 import { VideoSoiree } from "./VideoSoiree";
 
 const PHOTOS = [15, 29, 16, 33, 10, 28, 20, 59, 14, 31, 3, 34, 7, 39, 12, 23, 18, 21].map((n) => `/photos/soiree-2026-10-09-${String(n).padStart(2, "0")}.jpg`);
@@ -24,10 +23,7 @@ export function Soirees() {
         <p className="mt-6 max-w-[52ch] text-lg">
           Afro, shatta, bouyon, dancehall, salegy, zouk, konpa. Les DJs de TSARA aux platines, du live, et une foule qui danse ensemble. Toutes nos soirées ont affiché complet.
         </p>
-        <div className="mt-10">
-          <ProchaineSoiree />
-        </div>
-        <div className="mt-6 grid gap-6 rounded-2xl bg-nuit p-6 text-papier md:grid-cols-2 md:p-8">
+        <div className="mt-10 grid gap-6 rounded-2xl bg-nuit p-6 text-papier md:grid-cols-2 md:p-8">
           <div>
             <p className="text-papier/75">Sois prévenu en premier des prochaines soirées et des prochains drops :</p>
             <Inscription />

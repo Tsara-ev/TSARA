@@ -81,21 +81,16 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes defile { to { transform: translateX(-50%); } }
 .defile { animation: defile var(--duree, 32s) linear infinite; }
 
-/* Le jeu de la vidéo : appel à appuyer, lettres qui s'allument, rayons, pluie d'étoiles */
-@keyframes onde { from { transform: scale(0.9); opacity: 0.75; } to { transform: scale(1.75); opacity: 0; } }
-.onde { animation: onde 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite; }
-@keyframes lettre-on { from { transform: scale(1.9) rotate(-10deg); } }
-.lettre-on { display: inline-block; animation: lettre-on 0.35s cubic-bezier(0.16, 1, 0.3, 1); }
-@keyframes lettre-attente { 0%, 22%, 100% { color: rgb(244 241 234 / 0.3); } 8% { color: var(--etoile); } }
-.lettre-attente { animation: lettre-attente 2.8s linear infinite; }
-@keyframes cri { 0% { transform: scale(0.5) rotate(-8deg); opacity: 0; } 18% { transform: scale(1.08) rotate(-5deg); opacity: 1; } 75% { transform: scale(1) rotate(-5deg); opacity: 1; } 100% { transform: scale(1) rotate(-5deg); opacity: 0; } }
-.cri { animation: cri 1s ease-out both; }
-@keyframes tourne { to { transform: rotate(1turn); } }
-.rayons { background: repeating-conic-gradient(var(--papier) 0 9deg, transparent 9deg 18deg); }
-/* Fixes sur téléphone : une surface pareille en rotation pèserait lourd */
-@media (min-width: 768px) { .rayons { animation: tourne 60s linear infinite; } }
-@keyframes pluie { to { transform: translateY(75rem) rotate(400deg); } }
-.pluie { animation: pluie 2.6s linear 2 both; }
+/* Les étoiles qui s'ouvrent sur les photos, autour de la vidéo (créées par VideoTsara) */
+.etoile-photo { position: absolute; left: 0; top: 0; width: var(--t); height: var(--t); margin: calc(var(--t) / -2) 0 0 calc(var(--t) / -2); pointer-events: auto; }
+.etoile-photo > div { position: absolute; inset: 0; transform: scale(calc(1 + var(--b, 0) * 0.1)); }
+.etoile-photo b, .etoile-photo img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  clip-path: polygon(50% 0%, 64.1% 30.6%, 97.6% 34.5%, 72.8% 57.4%, 79.4% 90.5%, 50% 74%, 20.6% 90.5%, 27.2% 57.4%, 2.4% 34.5%, 35.9% 30.6%);
+}
+.etoile-photo b { background: var(--c); transform: scale(1.13) translate(1.5%, 1.5%); }
+.photo-ouverte { transform: rotate(-2.5deg); animation: photo-ouverte 0.42s cubic-bezier(0.16, 1.2, 0.3, 1); }
+@keyframes photo-ouverte { from { transform: rotate(-14deg) scale(0.2); } }
 
 /* Bordure lambahoany */
 .lamba {
@@ -104,8 +99,7 @@ html.lenis, html.lenis body { height: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .defile, .onde, .lettre-attente, .rayons { animation: none; }
-  .onde { display: none; }
+  .defile { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
